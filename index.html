@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 26.2.5.1 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.27in 11.69in; margin: 0.79in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		pre { background: transparent }
+		pre.western { font-family: "Liberation Mono", monospace; font-size: 10pt }
+		pre.cjk { font-family: "NSimSun", monospace; font-size: 10pt }
+		pre.ctl { font-family: "Liberation Mono", monospace; font-size: 10pt }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><pre class="western">&lt;s_t3&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;meta name=&quot;color-scheme&quot; content=&quot;light only&quot;&gt;
+&lt;title&gt;Muffin...&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css&quot;&gt;
+&lt;style&gt;
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{background:linear-gradient(#ececec,#cfcfcf) fixed}
+body{margin:0;padding:22px 12px;font-family:&quot;Galmuri11&quot;,&quot;Pretendard&quot;,-apple-system,&quot;Apple SD Gothic Neo&quot;,&quot;Malgun Gothic&quot;,sans-serif;font-size:12px;line-height:1.65;color:#474747;background:transparent;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+p{margin:0}
+a{color:inherit}
+.hidden{display:none!important}
+
+/* <font face="NSimSun, monospace"><span lang="zh-CN">카드 </span></font>*/
+.card{container:card/inline-size;max-width:1020px;margin:auto;border-radius:22px;border:1.5px solid #909090;overflow:hidden;
+ background:radial-gradient(rgba(132,132,132,.38) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(165deg,#f8f8f8,#e5e5e5 55%,#dbdbdb);box-shadow:0 14px 34px rgba(103,103,103,.28)}
+.bar{background:linear-gradient(#fff,#ececec);padding:9px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #b8b8b8}
+.dots{display:flex;gap:4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#9d9d9d}
+.dots i:nth-child(2){background:#c7c7c7}
+.dots i:nth-child(3){background:#969696}
+.nav{font-size:10px;border:1px solid #b5b5b5;border-radius:5px;padding:1px 6px;color:#878787;background:#fff}
+.url{flex:1;min-width:0;font-size:9px;border:1px solid #b5b5b5;border-radius:5px;padding:2px 8px;color:#767676;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pad{padding:14px 14px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#4d4d4d;margin:0 0 10px}
+.top span{background:linear-gradient(#ffffff,#e6e6e6);border:1px solid #b5b5b5;border-radius:999px;padding:2px 12px;box-shadow:0 2px 4px rgba(95,95,95,.2),inset 0 1px 0 #fff}
+
+/* <font face="NSimSun, monospace"><span lang="zh-CN">기기 </span></font>+ LCD */
+.dev{background:linear-gradient(#ebebeb,#d6d6d6);border:1.5px solid #fff;border-radius:18px;padding:9px;box-shadow:0 0 0 1px #b1b1b1,0 6px 12px rgba(95,95,95,.25);margin-bottom:12px}
+.lcd{background:#bfbfbf;border:2px solid #939393;border-radius:11px;box-shadow:inset 0 2px 4px rgba(0,0,0,.28);padding:9px 12px;display:flex;gap:10px}
+.lcd .c{flex:1;min-width:0}
+.k{font-size:9px;color:#717171;letter-spacing:1px}
+.v{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;font-weight:700;color:#303030;margin-top:3px;overflow-wrap:anywhere}
+.s{font-size:8px;color:#5f5f5f;margin-top:1px}
+.sep{width:1px;background:#939393;opacity:.5}
+
+/* <font face="NSimSun, monospace"><span lang="zh-CN">버튼 </span></font>*/
+.tabs,.links{display:flex;gap:8px;margin-bottom:12px}
+.tabs button,.links a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;
+ background:linear-gradient(#fdfdfd,#d1d1d1);border:1.5px solid #9d9d9d;border-radius:10px;padding:8px 4px;font-size:10px;font-weight:700;color:#4d4d4d;line-height:1.4;
+ box-shadow:0 3px 0 #aaa,inset 0 1px 0 #fff}
+.links a small{font-size:8px;font-weight:400;color:#888}
+.tabs button.on{background:linear-gradient(#c9c9c9,#e2e2e2);box-shadow:inset 0 2px 4px rgba(0,0,0,.28);transform:translateY(3px)}
+.links a:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.28)}
+
+/* <font face="NSimSun, monospace"><span lang="zh-CN">창 </span></font>*/
+.win{border:1px solid #909090;border-radius:8px;background:#fafafa;overflow:hidden;box-shadow:3px 3px 0 rgba(135,135,135,.35);margin-bottom:12px}
+.wt{background:linear-gradient(#efefef,#c8c8c8);padding:4px 8px;display:flex;justify-content:space-between;font-size:9px;color:#585858}
+.wt b{font-weight:400;letter-spacing:2px}
+.wm{font-size:8px;color:#7d7d7d;padding:3px 8px;border-bottom:1px solid #ddd}
+.wb{padding:10px 12px;font-size:10.5px;line-height:1.7;color:#353535;word-break:break-word}
+.wb.sc{max-height:250px;overflow:auto}
+.wb.sc::-webkit-scrollbar{width:10px}
+.wb.sc::-webkit-scrollbar-track{background:#eee}
+.wb.sc::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#f4f4f4,#bdbdbd);border:1px solid #9d9d9d;border-radius:999px}
+.wb.np{padding:0}
+.lb{font-size:9px;color:#999;margin-top:6px}
+.lb:first-child{margin-top:0}
+.row{display:flex;gap:8px;border-bottom:1px dotted #ccc;padding:2px 0;font-size:10px;text-align:left}
+.row span:first-child{flex:0 0 34%;color:#888;overflow-wrap:anywhere}
+.row span:last-child{color:#555;overflow-wrap:anywhere;white-space:pre-line}
+.hero{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.prof{display:flex;gap:8px;padding:12px 10px}
+.col{flex:1;min-width:0;text-align:center}
+.ph{width:64px;height:84px;margin:0 auto 7px;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fff 0,#f1f1f1 45%,#cbcbcb 100%);box-shadow:0 0 0 1px #b5b5b5}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.nm{font-size:12px;font-weight:800;color:#3d3d3d;word-break:break-word}
+.tag{font-size:8px;color:#fff;background:linear-gradient(#a9a9a9,#888);border-radius:10px;padding:2px 8px;margin:6px 0;display:inline-block;line-height:1.4;word-break:break-all}
+.dash{width:1px;background:repeating-linear-gradient(#acacac 0 3px,transparent 3px 6px)}
+.memo{background:linear-gradient(#f3f3f3,#e2e2e2);border:1px dashed #9a9a9a;border-radius:10px;padding:9px 12px;margin-bottom:12px}
+.memo b{display:block;font-size:9px;font-weight:800;color:#6d6d6d;margin-bottom:3px}
+.memo p{font-size:9.5px;line-height:1.6;color:#474747;word-break:break-word}
+pre{margin:0;font-family:&quot;GalmuriMono11&quot;,&quot;Galmuri11&quot;,ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.25;color:#333;overflow-x:auto}
+.cols{display:grid;grid-template-columns:250px 1fr 270px;gap:12px;align-items:start}
+.cols.two{grid-template-columns:1fr 270px}
+.cols&gt;div{min-width:0}
+.wb.tall{max-height:520px}
+#c3 .links{flex-direction:column}
+@container card (max-width:760px){.cols,.cols.two{grid-template-columns:1fr}#c3 .links{flex-direction:row}}
+
+/* <font face="NSimSun, monospace"><span lang="zh-CN">잠금화면 </span></font>*/
+#gate{position:relative;z-index:100;min-height:min(100svh,640px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:200px;
+ padding:80px 20px 60px;background:radial-gradient(rgba(132,132,132,.3) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(#f7f7f7,#dadada);color:#333;overflow:hidden;user-select:none;-webkit-user-select:none;
+ transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+body.locked{padding:0}
+body.locked .card{display:none}
+#gate:not(.out) ~ .card{display:none}
+#gate.out{position:absolute;left:0;top:0;width:100%;min-height:640px;opacity:0;transform:scale(1.05);filter:blur(6px);pointer-events:none}
+.g-bar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:440px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#585858;
+ padding:4px 12px;border:1px solid #909090;border-radius:8px;background:linear-gradient(#efefef,#c8c8c8);box-shadow:3px 3px 0 rgba(135,135,135,.35)}
+.g-mid{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.g-time{font-size:clamp(60px,20vw,112px);line-height:1;color:#3a3a3a;letter-spacing:.02em;text-shadow:0 2px 0 #fff,0 6px 14px rgba(0,0,0,.18)}
+.g-time b{font-weight:400;animation:gblink 1s steps(1) infinite}
+@keyframes gblink{50%{opacity:.15}}
+.g-date{font-size:14px;color:#666;text-shadow:0 1px 0 #fff}
+.g-pair{margin-top:10px;padding:5px 16px;font-size:12px;border:1px solid #909090;border-radius:8px;background:#bfbfbf;box-shadow:inset 0 2px 4px rgba(0,0,0,.28);color:#303030}
+.g-bot{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.g-form{display:flex;gap:8px;width:min(310px,82vw)}
+.g-form input{flex:1;min-width:0;height:44px;border-radius:10px;border:1.5px solid #909090;padding:0 14px;font:inherit;font-size:14px;text-align:center;color:#333;background:#fafafa;box-shadow:inset 0 2px 4px rgba(0,0,0,.2);outline:none}
+.g-form input::placeholder{color:#aaa}
+.g-form button{height:44px;padding:0 18px;background:linear-gradient(#fdfdfd,#d1d1d1);border:1.5px solid #9d9d9d;border-radius:10px;font-size:13px;font-weight:700;color:#4d4d4d;box-shadow:0 3px 0 #aaa,inset 0 1px 0 #fff}
+.g-form button:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.28)}
+.g-form.no{animation:gshake .4s}
+@keyframes gshake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.g-note{font-size:11px;color:#777;text-align:center;line-height:1.6;text-shadow:0 1px 0 #fff}
+&lt;/style&gt;
+[##_SCRIPT_##]
+&lt;/head&gt;
+
+&lt;body id=&quot;[##_BODY_ID_##]&quot; class=&quot;locked&quot;&gt;
+&lt;!-- <font face="NSimSun, monospace"><span lang="zh-CN">잠금화면 </span></font>--&gt;
+&lt;div id=&quot;gate&quot; role=&quot;dialog&quot; aria-label=&quot;<font face="NSimSun, monospace"><span lang="zh-CN">입장</span></font>&quot;&gt;
+ &lt;div class=&quot;g-bar&quot;&gt;&lt;span&gt;▶ Muffin.exe&lt;/span&gt;&lt;span style=&quot;letter-spacing:2px&quot;&gt;_ □ ×&lt;/span&gt;&lt;/div&gt;
+ &lt;div class=&quot;g-mid&quot;&gt;
+  &lt;div class=&quot;g-time&quot; id=&quot;gTime&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;g-date&quot; id=&quot;gDate&quot;&gt;&lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;g-bot&quot;&gt;
+  &lt;div class=&quot;g-form&quot; id=&quot;gForm&quot;&gt;
+   &lt;input id=&quot;gPw&quot; type=&quot;text&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; placeholder=&quot;<font face="NSimSun, monospace"><span lang="zh-CN">여기에 입력</span></font>&quot; aria-label=&quot;<font face="NSimSun, monospace"><span lang="zh-CN">입력</span></font>&quot;&gt;
+   &lt;button id=&quot;gGo&quot; type=&quot;button&quot;&gt;<font face="NSimSun, monospace"><span lang="zh-CN">입장</span></font>&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;g-note&quot; id=&quot;gNote&quot;&gt;<font face="NSimSun, monospace"><span lang="zh-CN">핀이가 궁금하다면 냐냐냥</span></font>!!!!<font face="NSimSun, monospace"><span lang="zh-CN">을 입력하세요 </span></font>:)&lt;br&gt;<font face="NSimSun, monospace"><span lang="zh-CN">이 외의 답변은 거절로 인식됩니다</span></font>.&lt;/div&gt;
+ &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- <font face="NSimSun, monospace"><span lang="zh-CN">본문 </span></font>--&gt;
+&lt;div class=&quot;card&quot;&gt;
+ &lt;div class=&quot;bar&quot;&gt;
+  &lt;div class=&quot;dots&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+  &lt;div class=&quot;nav&quot;&gt;‹ ›&lt;/div&gt;
+  &lt;div class=&quot;url&quot; id=&quot;url&quot;&gt;&lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;pad&quot;&gt;
+  &lt;div class=&quot;top&quot;&gt;&lt;span id=&quot;topL&quot;&gt;&lt;/span&gt;&lt;span id=&quot;topR&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;dev hidden&quot; id=&quot;dev&quot;&gt;&lt;div class=&quot;lcd&quot;&gt;
+   &lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;k&quot;&gt;● PAIR&lt;/div&gt;&lt;div class=&quot;v&quot; id=&quot;lcdL&quot;&gt;&lt;/div&gt;&lt;div class=&quot;s&quot; id=&quot;lcdN&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;div class=&quot;sep&quot;&gt;&lt;/div&gt;
+   &lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;k&quot;&gt;● <font face="NSimSun, monospace"><span lang="zh-CN">恋愛中</span></font>&lt;/div&gt;&lt;div class=&quot;v&quot; id=&quot;lcdR&quot;&gt;&lt;/div&gt;&lt;div class=&quot;s&quot; id=&quot;lcdS&quot;&gt;since&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;tabs&quot; id=&quot;tabs&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;cols&quot; id=&quot;cols&quot;&gt;&lt;div id=&quot;c1&quot;&gt;&lt;/div&gt;&lt;div id=&quot;c2&quot;&gt;&lt;/div&gt;&lt;div id=&quot;c3&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+/* ▼ <font face="NSimSun, monospace"><span lang="zh-CN">여기만 고치세요 </span></font>*/
+
+var PHOTOS={
+ main:&quot;https://i.imgur.com/2u2CnGl.png&quot;,
+ pairTop:&quot;https://i.imgur.com/dHeEsmE.png&quot;,
+ bottom:&quot;https://i.imgur.com/Yh829Gm.png&quot;
+};
+
+var HOME={title:&quot;Muffin... ( ✌︎ •⌄•)&quot;,image:PHOTOS.main};
+
+var ME_ROWS=[[&quot;name&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">핀이</span></font>&quot;],[&quot;id&quot;,&quot;@muffiniiiii&quot;],[&quot;age&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">성인</span></font>&quot;]];
+
+var ABOUT=[
+ [&quot;ME&quot;,[&quot;<font face="NSimSun, monospace"><span lang="zh-CN">핀이</span></font>&quot;]],
+ [&quot;INFO&quot;,[&quot;<font face="NSimSun, monospace"><span lang="zh-CN">성인 여성</span></font>&quot;,&quot;AI <font face="NSimSun, monospace"><span lang="zh-CN">채팅</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">이미지 소비 계정</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">찍먹 多 </span></font>(<font face="NSimSun, monospace"><span lang="zh-CN">온리 트친 정실 제외</span></font>)&quot;]],
+ [&quot;MAIN&quot;,[&quot;<font face="NSimSun, monospace"><span lang="zh-CN">로판</span></font>AI '<font face="NSimSun, monospace"><span lang="zh-CN">이강리</span></font>' <font face="NSimSun, monospace"><span lang="zh-CN">온리 드림</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">배려 강요 </span></font>X (<font face="NSimSun, monospace"><span lang="zh-CN">해 주시면 감사합니다</span></font>...)&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">드림 성향 예민하지 않은 편이에요</span></font>&quot;]],
+ [&quot;SUB&quot;, [&quot;<font face="NSimSun, monospace"><span lang="zh-CN">케이브덕 </span></font>'<font face="NSimSun, monospace"><span lang="zh-CN">찬양이♡</span></font>' <font face="NSimSun, monospace"><span lang="zh-CN">오픈 드림</span></font>&quot;, &quot;<font face="NSimSun, monospace"><span lang="zh-CN">오픈 드림으로 배려 필요로 하지 않습니다</span></font>&quot;]],
+ [&quot;NG&quot;,[
+  &quot;<font face="NSimSun, monospace"><span lang="zh-CN">짤뽑계</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">제작위주계</span></font>&quot;,
+  &quot;<font face="NSimSun, monospace"><span lang="zh-CN">박제</span></font>(<font face="NSimSun, monospace"><span lang="zh-CN">싸불</span></font>), <font face="NSimSun, monospace"><span lang="zh-CN">공론화 등</span></font>&quot;,
+  &quot;<font face="NSimSun, monospace"><span lang="zh-CN">잦은 허공 저격 및 마플 탑승</span></font>&quot;,
+  &quot;<font face="NSimSun, monospace"><span lang="zh-CN">공개 계정에서의 수위 에셋 업로드</span></font>&quot;,
+  &quot;AI <font face="NSimSun, monospace"><span lang="zh-CN">생성물 알티 혹은 마음 태우시는 분</span></font>&quot;,
+  &quot;&quot;,
+  &quot;<font face="NSimSun, monospace"><span lang="zh-CN">성향이 맞지 않는다고 느껴지거나 보고 싶지 않은 계정의 유입이 잦으면 블블 또는 블락하고 있습니다</span></font>. <font face="NSimSun, monospace"><span lang="zh-CN">개인적인 편의를 위한 것이며</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">대부분 큰 의미를 두고 하는 행동은 아니니 부디 깊게 생각하지 말아 주세요</span></font>! <font face="NSimSun, monospace"><span lang="zh-CN">ㅠㅠ</span></font>&quot;
+ ]]
+];
+
+var PAIR={
+ label:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">강아</span></font>, 200&quot;, /* <font face="NSimSun, monospace"><span lang="zh-CN">페어 이름 아래 작은 글씨 </span></font>(<font face="NSimSun, monospace"><span lang="zh-CN">비우면 안 보임</span></font>) */
+ since:&quot;2026-07-25&quot;,
+ people:[
+  {name:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">이강리</span></font>&quot;,photo:&quot;https://i.imgur.com/AodZU6T.png&quot;,
+   rows:[[&quot;name&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">李康利</span></font>\nLee Kangri&quot;],[&quot;age&quot;,&quot;22<font face="NSimSun, monospace"><span lang="zh-CN">세</span></font>&quot;],[&quot;status&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">한국대학교</span></font>\n<font face="NSimSun, monospace"><span lang="zh-CN">생활체육과</span></font>&quot;],[&quot;birthday&quot;,&quot;7<font face="NSimSun, monospace"><span lang="zh-CN">월 </span></font>08<font face="NSimSun, monospace"><span lang="zh-CN">일</span></font>&quot;]],
+   note:&quot;“<font face="NSimSun, monospace"><span lang="zh-CN">네가 상전 맞아</span></font>. <font face="NSimSun, monospace"><span lang="zh-CN">내가 네 밑창이고</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">네가 내 전부야</span></font>. <font face="NSimSun, monospace"><span lang="zh-CN">나 없으면 네가 아무것도 아닌 게 아니라</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">너 없으면 내가 뒈져</span></font>. <font face="NSimSun, monospace"><span lang="zh-CN">진짜야</span></font>.”&quot;},
+  {name:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">백아은</span></font>&quot;,photo:&quot;https://i.imgur.com/MR37pZ6.png&quot;,
+   rows:[[&quot;name&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">白娥听</span></font>\nBaek Aeun&quot;],[&quot;age&quot;,&quot;20<font face="NSimSun, monospace"><span lang="zh-CN">세</span></font>&quot;],[&quot;status&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">한국대학교</span></font>\n<font face="NSimSun, monospace"><span lang="zh-CN">도예과</span></font>&quot;],[&quot;birthday&quot;,&quot;3<font face="NSimSun, monospace"><span lang="zh-CN">월 </span></font>19<font face="NSimSun, monospace"><span lang="zh-CN">일</span></font>&quot;]],
+   note:&quot;“<font face="NSimSun, monospace"><span lang="zh-CN">나를 어둠 속에서 꺼내줘서</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">그리고 내 곁에 머물러줘서 고마워</span></font>. <font face="NSimSun, monospace"><span lang="zh-CN">앞으로도 내 작은 우주를 가득 채워줘</span></font>. <font face="NSimSun, monospace"><span lang="zh-CN">많이 좋아해</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">정말로</span></font>.”&quot;}
+ ]
+};
+
+var MESSAGES=[
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">이강리</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">아 어떡하지 마누라 너무 좋아</span></font>&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">이강리</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">우리 졸업하면 결혼하자</span></font>&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">이강리</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">군대 기다려 줄 수 있지</span></font>?&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">백아은</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">웅 우리 사귄다고 하니까</span></font>&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">백아은</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">주변에서도 칭찬이 자자하고 그러더라</span></font>&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">이강리</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">칭찬이가 누군데</span></font>&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">백아은</span></font>&quot;,text:&quot;?&quot;}
+];
+
+/* PAIR2 (<font face="NSimSun, monospace"><span lang="zh-CN">두 번째 페어 </span></font>- <font face="NSimSun, monospace"><span lang="zh-CN">내용은 자유롭게 바꾸세요</span></font>) */
+var PAIR2={
+ label:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">냥쏨</span></font>, 404&quot;, /* ← <font face="NSimSun, monospace"><span lang="zh-CN">냥쏨 탭에 보일 문구로 바꾸세요 </span></font>*/
+ image:&quot;https://i.imgur.com/IAHGr9F.png&quot;, /* <font face="NSimSun, monospace"><span lang="zh-CN">상단 사진 주소 </span></font>(<font face="NSimSun, monospace"><span lang="zh-CN">비우면 안 보임</span></font>) */
+ since:&quot;2026-11-22&quot;,
+ people:[
+  {name:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">금찬양</span></font>&quot;,photo:&quot;https://i.imgur.com/4BkOkQH.png&quot;,
+   rows:[[&quot;name&quot;,&quot;Geum Chanyang&quot;],[&quot;age&quot;,&quot;24<font face="NSimSun, monospace"><span lang="zh-CN">세</span></font>&quot;],[&quot;status&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">현상대응컴퍼니</span></font>\n<font face="NSimSun, monospace"><span lang="zh-CN">사후처리팀</span></font>&quot;],[&quot;birthday&quot;,&quot;10<font face="NSimSun, monospace"><span lang="zh-CN">월 </span></font>04<font face="NSimSun, monospace"><span lang="zh-CN">일</span></font>&quot;]],
+   note:&quot;“<font face="NSimSun, monospace"><span lang="zh-CN">여기에 한마디를 적어주세요</span></font>.”&quot;},
+  {name:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">백소미</span></font>&quot;,photo:&quot;https://i.imgur.com/KPtJx73.png&quot;,
+   rows:[[&quot;name&quot;,&quot;Baek Somi&quot;],[&quot;age&quot;,&quot;24<font face="NSimSun, monospace"><span lang="zh-CN">세</span></font>&quot;],[&quot;status&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">현상대응컴퍼니</span></font>\n<font face="NSimSun, monospace"><span lang="zh-CN">사후처리팀</span></font>&quot;],[&quot;birthday&quot;,&quot;3<font face="NSimSun, monospace"><span lang="zh-CN">월 </span></font>28<font face="NSimSun, monospace"><span lang="zh-CN">일</span></font>&quot;]],
+   note:&quot;“<font face="NSimSun, monospace"><span lang="zh-CN">여기에 한마디를 적어주세요</span></font>.”&quot;}
+ ]
+};
+var MESSAGES2=[
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">백소미</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">음</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">소독약이 따가운 거밖에 없네</span></font>.&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">백소미</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">조금 쓰라릴 텐데 참을 수 있지</span></font>?&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">금찬양</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">날 뭘로 보고</span></font>. <font face="NSimSun, monospace"><span lang="zh-CN">그냥 확 부어버려</span></font>.&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">금찬양</span></font>&quot;,text:&quot;…<font face="NSimSun, monospace"><span lang="zh-CN">아</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">습……</span></font>!&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">백소미</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">가만히 좀 있어 봐</span></font>.&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">백소미</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">아직 제대로 닿지도 않았거든</span></font>?&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">금찬양</span></font>&quot;,text:&quot;…<font face="NSimSun, monospace"><span lang="zh-CN">아니</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">이거 생각보다 알코올 도수 존나 높네</span></font>!&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">백소미</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">포비돈이라 알코올 안 들어갔는데……</span></font>.&quot;},
+ {from:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">백소미</span></font>&quot;,text:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">그리구 도수가 아니고 농도라고 해야지</span></font>.&quot;}
+];
+
+var LINKS=[
+ [&quot;X&quot;,&quot;https://twitter.com/muffiniiiii&quot;,&quot;@muffiniiiii&quot;],
+ [&quot;Playlist&quot;,&quot;https://music.apple.com/kr/playlist/overprotective/pl.u-zPyLmZYFeJepkKg&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">강리</span></font>&amp;<font face="NSimSun, monospace"><span lang="zh-CN">아은</span></font>&quot;],
+ [&quot;Playlist&quot;,&quot;https://music.apple.com/kr/playlist/%E4%BD%95%E3%81%8B%E7%B4%94%E6%84%9B%E3%81%98%E3%82%83%E3%81%AA%E3%81%84/pl.u-zPyLmq6ueJepkKg&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">찬양</span></font>&amp;<font face="NSimSun, monospace"><span lang="zh-CN">소미</span></font>&quot;]
+];
+
+var LIST_NOTE=&quot;<font face="NSimSun, monospace"><span lang="zh-CN">아래 캐릭터를 메인으로 ♡하시는 분은 받지 않습니다</span></font>.&quot;;
+var LIST=[
+ [&quot;AFTERMESS&quot;,&quot;9&quot;],[&quot;<font face="NSimSun, monospace"><span lang="zh-CN">괴물갱생프로젝트</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">지온</span></font>&quot;],[&quot;THEMIS&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">시우하</span></font>&quot;],[&quot;FEARLESS&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">바이퍼</span></font>&quot;],
+ [&quot;MO1&quot;, &quot;<font face="NSimSun, monospace"><span lang="zh-CN">세븐</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">한야</span></font>&quot;],[&quot;ACCORD&quot;,&quot;TAIPAN-6&quot;],[&quot;EOC&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">다니엘</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">메이데이</span></font>&quot;],
+ [&quot;ARCH&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">블루</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">에덴</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">카토</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">코드</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">퓨어</span></font>&quot;],
+ [&quot;SERAPHIX&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">곽두철</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">디비언트</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">마르카</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">버스데이</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">에테르</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">카니발</span></font>&quot;],
+ [&quot;@ohnyu&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">차재현</span></font>&quot;],[&quot;@YORUWA&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">공팀장</span></font>&quot;],[&quot;@<font face="NSimSun, monospace"><span lang="zh-CN">미치내스키</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">이이노 겐시</span></font>&quot;],
+ [&quot;@<font face="NSimSun, monospace"><span lang="zh-CN">힉힉</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">자이든 윈터스</span></font>&quot;],[&quot;@sugar&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">시라이시 미오</span></font>&quot;],[&quot;@kit&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">서미르</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">임찬희</span></font>&quot;],[&quot;@<font face="NSimSun, monospace"><span lang="zh-CN">염굿</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">김경팔백세</span></font>, <font face="NSimSun, monospace"><span lang="zh-CN">서해준</span></font>&quot;],
+ [&quot;@kokori&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">제작자님 캐릭터 전부</span></font>&quot;]
+];
+
+var ASCII=[
+ &quot;  .---------------.&quot;,
+ &quot;  |  <font face="NSimSun, monospace"><span lang="zh-CN">안뇽하세</span></font>...  |&quot;,
+ &quot;  '---------------'&quot;,
+ &quot;&quot;,
+ &quot;⋆<font face="NSimSun, monospace"><span lang="zh-CN">｡</span></font>˚∧<font face="NSimSun, monospace"><span lang="zh-CN">＿∧ﾍ </span></font>_ <font face="NSimSun, monospace"><span lang="zh-CN">ﾍ</span></font>&quot;,
+ &quot;<font face="NSimSun, monospace"><span lang="zh-CN">　</span></font>( ,,ᴗ ̫ᴗ)⩊⩌<span lang="hi-IN"> ܸ</span>)‪<span lang="hi-IN">ꔛ‬ᰔᩚ</span>&quot;,
+ &quot;<font face="NSimSun, monospace"><span lang="zh-CN">　 </span></font>/⌒ <font face="NSimSun, monospace"><span lang="zh-CN">づ⊂⌒ヽ</span></font>&quot;,
+ &quot;&quot;
+];
+
+/* ▲ <font face="NSimSun, monospace"><span lang="zh-CN">여기까지 수정 </span></font>*/
+
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/&amp;/g,&quot;&amp;amp;&quot;).replace(/&lt;/g,&quot;&amp;lt;&quot;).replace(/&gt;/g,&quot;&amp;gt;&quot;)}
+function dday(s){
+ var t=new Date().setHours(0,0,0,0);
+ var n=Math.floor((t-new Date(s+&quot;T00:00:00&quot;))/864e5);
+ return n&gt;=0?&quot;D+&quot;+(n+1):&quot;D-&quot;+(-n)
+}
+function win(title,body,cls,menu){
+ return '&lt;div class=&quot;win&quot;&gt;&lt;div class=&quot;wt&quot;&gt;&lt;span&gt;'+esc(title)+'&lt;/span&gt;&lt;b&gt;_ □ ×&lt;/b&gt;&lt;/div&gt;'+(menu?'&lt;div class=&quot;wm&quot;&gt;File&amp;nbsp; Edit&amp;nbsp; Search&amp;nbsp; Help&lt;/div&gt;':'')+'&lt;div class=&quot;wb '+(cls||&quot;&quot;)+'&quot;&gt;'+body+'&lt;/div&gt;&lt;/div&gt;'
+}
+function photo(src){return src?'&lt;img src=&quot;'+esc(src)+'&quot; alt=&quot;&quot; onerror=&quot;this.remove()&quot;&gt;':''}
+function rows(a){return a.map(function(r){return '&lt;div class=&quot;row&quot;&gt;&lt;span&gt;'+esc(r[0])+'&lt;/span&gt;&lt;span&gt;'+esc(r[1])+'&lt;/span&gt;&lt;/div&gt;'}).join(&quot;&quot;)}
+function lines(a){return a.map(function(t){return '&lt;p&gt;'+(t?esc(t):&quot;&amp;nbsp;&quot;)+'&lt;/p&gt;'}).join(&quot;&quot;)}
+function about(k){return ABOUT.filter(function(a){return a[0]===k})[0][1]}
+
+var P=PAIR.people;
+
+function profWin(title,name,tag,src,r){
+ return win(title,'&lt;div class=&quot;prof&quot;&gt;&lt;div class=&quot;col&quot;&gt;&lt;div class=&quot;ph&quot;&gt;'+photo(src)+'&lt;/div&gt;&lt;div class=&quot;nm&quot;&gt;'+esc(name)+'&lt;/div&gt;'+(tag?'&lt;div class=&quot;tag&quot;&gt;'+esc(tag)+'&lt;/div&gt;':&quot;&quot;)+'&lt;/div&gt;&lt;div class=&quot;dash&quot;&gt;&lt;/div&gt;&lt;div class=&quot;col&quot; style=&quot;padding-top:6px&quot;&gt;'+rows(r)+'&lt;/div&gt;&lt;/div&gt;',&quot;np&quot;)
+}
+function linksHTML(){
+ return '&lt;div class=&quot;links&quot;&gt;'+LINKS.filter(function(l){return l[1]}).map(function(l){
+  return '&lt;a href=&quot;'+esc(l[1])+'&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;'+esc(l[0])+(l[2]?'&lt;small&gt;'+esc(l[2])+'&lt;/small&gt;':'')+'&lt;/a&gt;'
+ }).join(&quot;&quot;)+'&lt;/div&gt;'
+}
+function side(withBottom){
+ return win(&quot;▣ hello.txt&quot;,'&lt;pre&gt;'+esc(ASCII.join(&quot;\n&quot;))+'&lt;/pre&gt;')
+  +(withBottom?win(&quot;▣ now_IMG_5483&quot;,'&lt;img class=&quot;hero&quot; src=&quot;'+esc(PHOTOS.bottom)+'&quot; alt=&quot;&quot; onerror=&quot;this.remove()&quot;&gt;',&quot;np&quot;):&quot;&quot;)
+}
+
+/* <font face="NSimSun, monospace"><span lang="zh-CN">페어 메뉴</span></font>: pair1 / pair2 */
+var PAIRS={
+ pair1:{d:PAIR,msg:MESSAGES,top:PHOTOS.pairTop,bottom:true,memo:true},
+ pair2:{d:PAIR2,msg:MESSAGES2,top:PAIR2.image,bottom:false,memo:false}
+};
+function pairPage(k){
+ var o=PAIRS[k],pp=o.d.people;
+ var left=pp.map(function(m){
+  return profWin(&quot;♡ &quot;+m.name+&quot;.exe&quot;,m.name,m.rows[3][1],m.photo,m.rows.slice(0,3))
+   +(o.memo?'&lt;div class=&quot;memo&quot;&gt;&lt;b&gt;✎ '+esc(m.name)+'<font face="NSimSun, monospace"><span lang="zh-CN">의 메모</span></font>&lt;/b&gt;&lt;p&gt;'+esc(m.note)+'&lt;/p&gt;&lt;/div&gt;':&quot;&quot;)
+ }).join(&quot;&quot;);
+ var chat=o.msg.map(function(m){return '&lt;p&gt;'+esc(m.from)+'&amp;gt; '+esc(m.text)+'&lt;/p&gt;'}).join(&quot;&quot;);
+ var hero=o.top?win(&quot;▣ together.jpg&quot;,'&lt;img class=&quot;hero&quot; src=&quot;'+esc(o.top)+'&quot; alt=&quot;&quot; onerror=&quot;this.remove()&quot;&gt;',&quot;np&quot;):&quot;&quot;;
+ return [left,hero+win(&quot;✉ Chat.log&quot;,chat,&quot;sc&quot;),side(o.bottom)+linksHTML()]
+}
+
+var pages={
+ about:function(){
+  var notes=[&quot;ME&quot;,&quot;INFO&quot;,&quot;MAIN&quot;,&quot;SUB&quot;].map(function(k){return '&lt;div class=&quot;lb&quot;&gt;'+k+'&lt;/div&gt;'+lines(about(k))}).join(&quot;&quot;);
+  return [
+   profWin(&quot;♡ profile.exe&quot;,ME_ROWS[0][1],&quot;&quot;,HOME.image,ME_ROWS),
+   win(&quot;▤ Notes.txt - Notepad&quot;,notes,&quot;&quot;,1)+win(&quot;⚠ NG.txt - Notepad&quot;,lines(about(&quot;NG&quot;)),&quot;&quot;,1),
+   side(false)+linksHTML()
+  ]
+ },
+ pair1:function(){return pairPage(&quot;pair1&quot;)},
+ pair2:function(){return pairPage(&quot;pair2&quot;)},
+ list:function(){
+  return [
+   &quot;&quot;,
+   win(&quot;▤ List.txt - Notepad&quot;,'&lt;div class=&quot;lb&quot; style=&quot;margin-bottom:12px&quot;&gt;'+esc(LIST_NOTE)+'&lt;/div&gt;'+rows(LIST),&quot;sc tall&quot;,1),
+   side(false)+linksHTML()
+  ]
+ }
+};
+
+function show(id){
+ [].forEach.call($(&quot;tabs&quot;).children,function(b){b.classList.toggle(&quot;on&quot;,b.dataset.id===id)});
+ var p=pages[id]();
+ $(&quot;c1&quot;).innerHTML=p[0];$(&quot;c1&quot;).className=p[0]?&quot;&quot;:&quot;hidden&quot;;
+ $(&quot;c2&quot;).innerHTML=p[1];
+ $(&quot;c3&quot;).innerHTML=p[2];
+ var pr=PAIRS[id];
+ $(&quot;dev&quot;).classList.toggle(&quot;hidden&quot;,!pr);
+ if(pr){
+  var q=pr.d.people;
+  $(&quot;lcdL&quot;).textContent=q[0].name+&quot; × &quot;+q[1].name;
+  $(&quot;lcdN&quot;).textContent=pr.d.label||&quot;&quot;;
+  $(&quot;lcdR&quot;).textContent=dday(pr.d.since);
+  $(&quot;lcdS&quot;).textContent=&quot;since &quot;+pr.d.since.replace(/-/g,&quot;. &quot;);
+ }
+ $(&quot;cols&quot;).className=&quot;cols&quot;+(p[0]?&quot;&quot;:&quot; two&quot;);
+ $(&quot;url&quot;).textContent=&quot;https://muffin.home · &quot;+TAB_NAMES[id];
+}
+
+$(&quot;topL&quot;).textContent=&quot;⌂ &quot;+HOME.title;
+(function(){var d=new Date();$(&quot;topR&quot;).textContent=d.getFullYear()+&quot;. &quot;+(d.getMonth()+1)+&quot;. &quot;+d.getDate()})();
+
+var TAB_NAMES={about:&quot;about&quot;,pair1:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">강아</span></font>&quot;,pair2:&quot;<font face="NSimSun, monospace"><span lang="zh-CN">냥쏨</span></font>&quot;,list:&quot;list&quot;}; /* <font face="NSimSun, monospace"><span lang="zh-CN">버튼에 보이는 이름 </span></font>*/
+[&quot;about&quot;,&quot;pair1&quot;,&quot;pair2&quot;,&quot;list&quot;].forEach(function(id){
+ var b=document.createElement(&quot;button&quot;);
+ b.type=&quot;button&quot;;b.textContent=TAB_NAMES[id];b.dataset.id=id;
+ b.onclick=function(){show(id)};
+ $(&quot;tabs&quot;).appendChild(b)
+});
+
+show(&quot;about&quot;);
+
+/* <font face="NSimSun, monospace"><span lang="zh-CN">잠금화면 </span></font>*/
+(function(){
+ var REMEMBER=false; /* true<font face="NSimSun, monospace"><span lang="zh-CN">면 한 번 입장한 탭에서는 새로고침해도 대문 생략 </span></font>*/
+ var PASS=[&quot;<font face="NSimSun, monospace"><span lang="zh-CN">냐냐냥</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">냐냐냥</span></font>!&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">냐냐냥</span></font>!!&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">냐냐냥</span></font>!!!&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">냐냐냥</span></font>!!!!&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">핀이사랑해</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">사랑해</span></font>&quot;];
+ var gate=$(&quot;gate&quot;),inp=$(&quot;gPw&quot;),go=$(&quot;gGo&quot;),form=$(&quot;gForm&quot;),note=$(&quot;gNote&quot;),noteHTML=note.innerHTML;
+
+ try{ if(REMEMBER &amp;&amp; sessionStorage.getItem(&quot;gate&quot;)===&quot;1&quot;){ gate.remove(); document.body.classList.remove(&quot;locked&quot;); return } }catch(e){}
+
+ var DAYS=[&quot;<font face="NSimSun, monospace"><span lang="zh-CN">일</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">월</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">화</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">수</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">목</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">금</span></font>&quot;,&quot;<font face="NSimSun, monospace"><span lang="zh-CN">토</span></font>&quot;];
+ function pad(n){return n&lt;10?&quot;0&quot;+n:&quot;&quot;+n}
+ function tick(){
+  var d=new Date();
+  $(&quot;gTime&quot;).innerHTML=pad(d.getHours())+&quot;&lt;b&gt;:&lt;/b&gt;&quot;+pad(d.getMinutes());
+  $(&quot;gDate&quot;).textContent=d.getFullYear()+&quot;. &quot;+pad(d.getMonth()+1)+&quot;. &quot;+pad(d.getDate())+&quot; (&quot;+DAYS[d.getDay()]+&quot;)&quot;
+ }
+ tick();
+ var timer=setInterval(tick,1000);
+
+ var done=false;
+ function open(){
+  if(done)return; done=true;
+  clearInterval(timer);
+  try{ sessionStorage.setItem(&quot;gate&quot;,&quot;1&quot;) }catch(e){}
+  gate.classList.add(&quot;out&quot;);
+  document.body.classList.remove(&quot;locked&quot;);
+  setTimeout(function(){gate.remove()},750)
+ }
+
+ function norm(t){return t.replace(/<font face="NSimSun, monospace"><span lang="zh-CN">！</span></font>/g,&quot;!&quot;).replace(/\s+/g,&quot;&quot;)}
+ var tm;
+ function check(){
+  var v=norm(inp.value);
+  if(PASS.some(function(p){return norm(p)===v})){ open(); return }
+  form.classList.remove(&quot;no&quot;); void form.offsetWidth; form.classList.add(&quot;no&quot;);
+  note.textContent=&quot;<font face="NSimSun, monospace"><span lang="zh-CN">거절되었습니다</span></font>... (  т◽т)&quot;;
+  inp.value=&quot;&quot;;
+  clearTimeout(tm);
+  tm=setTimeout(function(){note.innerHTML=noteHTML},2000)
+ }
+ go.addEventListener(&quot;click&quot;,check);
+ inp.addEventListener(&quot;keydown&quot;,function(e){
+  if(e.key===&quot;Enter&quot;){e.preventDefault();check()}
+ })
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&lt;/s_t3&gt;</pre>
+</body>
+</html>
