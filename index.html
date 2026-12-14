@@ -1,4 +1,3 @@
-<s_t3>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -8,6 +7,7 @@
 <title>Muffin...</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
@@ -18,9 +18,7 @@ p{margin:0}
 a{color:inherit}
 .hidden{display:none!important}
 
-/* 카드 */
-.card{container:card/inline-size;max-width:1020px;margin:auto;border-radius:22px;border:1.5px solid #909090;overflow:hidden;
- background:radial-gradient(rgba(132,132,132,.38) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(165deg,#f8f8f8,#e5e5e5 55%,#dbdbdb);box-shadow:0 14px 34px rgba(103,103,103,.28)}
+.card{container:card/inline-size;max-width:1020px;margin:auto;border-radius:22px;border:1.5px solid #909090;overflow:hidden;background:radial-gradient(rgba(132,132,132,.38) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(165deg,#f8f8f8,#e5e5e5 55%,#dbdbdb);box-shadow:0 14px 34px rgba(103,103,103,.28)}
 .bar{background:linear-gradient(#fff,#ececec);padding:9px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #b8b8b8}
 .dots{display:flex;gap:4px}
 .dots i{width:8px;height:8px;border-radius:50%;background:#9d9d9d}
@@ -30,9 +28,8 @@ a{color:inherit}
 .url{flex:1;min-width:0;font-size:9px;border:1px solid #b5b5b5;border-radius:5px;padding:2px 8px;color:#767676;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pad{padding:14px 14px 16px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#4d4d4d;margin:0 0 10px}
-.top span{background:linear-gradient(#ffffff,#e6e6e6);border:1px solid #b5b5b5;border-radius:999px;padding:2px 12px;box-shadow:0 2px 4px rgba(95,95,95,.2),inset 0 1px 0 #fff}
+.top span{background:linear-gradient(#fff,#e6e6e6);border:1px solid #b5b5b5;border-radius:999px;padding:2px 12px;box-shadow:0 2px 4px rgba(95,95,95,.2),inset 0 1px 0 #fff}
 
-/* 기기 + LCD */
 .dev{background:linear-gradient(#ebebeb,#d6d6d6);border:1.5px solid #fff;border-radius:18px;padding:9px;box-shadow:0 0 0 1px #b1b1b1,0 6px 12px rgba(95,95,95,.25);margin-bottom:12px}
 .lcd{background:#bfbfbf;border:2px solid #939393;border-radius:11px;box-shadow:inset 0 2px 4px rgba(0,0,0,.28);padding:9px 12px;display:flex;gap:10px}
 .lcd .c{flex:1;min-width:0}
@@ -41,16 +38,12 @@ a{color:inherit}
 .s{font-size:8px;color:#5f5f5f;margin-top:1px}
 .sep{width:1px;background:#939393;opacity:.5}
 
-/* 버튼 */
 .tabs,.links{display:flex;gap:8px;margin-bottom:12px}
-.tabs button,.links a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;
- background:linear-gradient(#fdfdfd,#d1d1d1);border:1.5px solid #9d9d9d;border-radius:10px;padding:8px 4px;font-size:10px;font-weight:700;color:#4d4d4d;line-height:1.4;
- box-shadow:0 3px 0 #aaa,inset 0 1px 0 #fff}
+.tabs button,.links a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:linear-gradient(#fdfdfd,#d1d1d1);border:1.5px solid #9d9d9d;border-radius:10px;padding:8px 4px;font-size:10px;font-weight:700;color:#4d4d4d;line-height:1.4;box-shadow:0 3px 0 #aaa,inset 0 1px 0 #fff}
 .links a small{font-size:8px;font-weight:400;color:#888}
 .tabs button.on{background:linear-gradient(#c9c9c9,#e2e2e2);box-shadow:inset 0 2px 4px rgba(0,0,0,.28);transform:translateY(3px)}
 .links a:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.28)}
 
-/* 창 */
 .win{border:1px solid #909090;border-radius:8px;background:#fafafa;overflow:hidden;box-shadow:3px 3px 0 rgba(135,135,135,.35);margin-bottom:12px}
 .wt{background:linear-gradient(#efefef,#c8c8c8);padding:4px 8px;display:flex;justify-content:space-between;font-size:9px;color:#585858}
 .wt b{font-weight:400;letter-spacing:2px}
@@ -85,22 +78,17 @@ pre{margin:0;font-family:"GalmuriMono11","Galmuri11",ui-monospace,Menlo,Consolas
 #c3 .links{flex-direction:column}
 @container card (max-width:760px){.cols,.cols.two{grid-template-columns:1fr}#c3 .links{flex-direction:row}}
 
-/* 잠금화면 */
-#gate{position:relative;z-index:100;min-height:min(100svh,640px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:200px;
- padding:80px 20px 60px;background:radial-gradient(rgba(132,132,132,.3) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(#f7f7f7,#dadada);color:#333;overflow:hidden;user-select:none;-webkit-user-select:none;
- transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+#gate{position:relative;z-index:100;min-height:min(100svh,640px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:200px;padding:80px 20px 60px;background:radial-gradient(rgba(132,132,132,.3) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(#f7f7f7,#dadada);color:#333;overflow:hidden;user-select:none;-webkit-user-select:none;transition:opacity .7s ease,transform .7s ease,filter .7s ease}
 body.locked{padding:0}
 body.locked .card{display:none}
-#gate:not(.out) ~ .card{display:none}
+#gate:not(.out)~.card{display:none}
 #gate.out{position:absolute;left:0;top:0;width:100%;min-height:640px;opacity:0;transform:scale(1.05);filter:blur(6px);pointer-events:none}
-.g-bar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:440px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#585858;
- padding:4px 12px;border:1px solid #909090;border-radius:8px;background:linear-gradient(#efefef,#c8c8c8);box-shadow:3px 3px 0 rgba(135,135,135,.35)}
+.g-bar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:440px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#585858;padding:4px 12px;border:1px solid #909090;border-radius:8px;background:linear-gradient(#efefef,#c8c8c8);box-shadow:3px 3px 0 rgba(135,135,135,.35)}
 .g-mid{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
 .g-time{font-size:clamp(60px,20vw,112px);line-height:1;color:#3a3a3a;letter-spacing:.02em;text-shadow:0 2px 0 #fff,0 6px 14px rgba(0,0,0,.18)}
 .g-time b{font-weight:400;animation:gblink 1s steps(1) infinite}
 @keyframes gblink{50%{opacity:.15}}
 .g-date{font-size:14px;color:#666;text-shadow:0 1px 0 #fff}
-.g-pair{margin-top:10px;padding:5px 16px;font-size:12px;border:1px solid #909090;border-radius:8px;background:#bfbfbf;box-shadow:inset 0 2px 4px rgba(0,0,0,.28);color:#303030}
 .g-bot{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
 .g-form{display:flex;gap:8px;width:min(310px,82vw)}
 .g-form input{flex:1;min-width:0;height:44px;border-radius:10px;border:1.5px solid #909090;padding:0 14px;font:inherit;font-size:14px;text-align:center;color:#333;background:#fafafa;box-shadow:inset 0 2px 4px rgba(0,0,0,.2);outline:none}
@@ -111,11 +99,10 @@ body.locked .card{display:none}
 @keyframes gshake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .g-note{font-size:11px;color:#777;text-align:center;line-height:1.6;text-shadow:0 1px 0 #fff}
 </style>
-[##_SCRIPT_##]
 </head>
 
-<body id="[##_BODY_ID_##]" class="locked">
-<!-- 잠금화면 -->
+<body class="locked">
+
 <div id="gate" role="dialog" aria-label="입장">
  <div class="g-bar"><span>▶ Muffin.exe</span><span style="letter-spacing:2px">_ □ ×</span></div>
  <div class="g-mid">
@@ -131,7 +118,6 @@ body.locked .card{display:none}
  </div>
 </div>
 
-<!-- 본문 -->
 <div class="card">
  <div class="bar">
   <div class="dots"><i></i><i></i><i></i></div>
@@ -140,19 +126,19 @@ body.locked .card{display:none}
  </div>
  <div class="pad">
   <div class="top"><span id="topL"></span><span id="topR"></span></div>
-  <div class="dev hidden" id="dev"><div class="lcd">
-   <div class="c"><div class="k">● PAIR</div><div class="v" id="lcdL"></div><div class="s" id="lcdN"></div></div>
-   <div class="sep"></div>
-   <div class="c"><div class="k">● 恋愛中</div><div class="v" id="lcdR"></div><div class="s" id="lcdS">since</div></div>
-  </div></div>
+  <div class="dev hidden" id="dev">
+   <div class="lcd">
+    <div class="c"><div class="k">● PAIR</div><div class="v" id="lcdL"></div><div class="s" id="lcdN"></div></div>
+    <div class="sep"></div>
+    <div class="c"><div class="k">● 恋愛中</div><div class="v" id="lcdR"></div><div class="s" id="lcdS">since</div></div>
+   </div>
+  </div>
   <div class="tabs" id="tabs"></div>
   <div class="cols" id="cols"><div id="c1"></div><div id="c2"></div><div id="c3"></div></div>
  </div>
 </div>
 
 <script>
-/* ▼ 여기만 고치세요 */
-
 var PHOTOS={
  main:"https://i.imgur.com/2u2CnGl.png",
  pairTop:"https://i.imgur.com/dHeEsmE.png",
@@ -167,7 +153,7 @@ var ABOUT=[
  ["ME",["핀이"]],
  ["INFO",["성인 여성","AI 채팅, 이미지 소비 계정","찍먹 多 (온리 트친 정실 제외)"]],
  ["MAIN",["로판AI '이강리' 온리 드림","배려 강요 X (해 주시면 감사합니다...)","드림 성향 예민하지 않은 편이에요"]],
- ["SUB", ["케이브덕 '찬양이♡' 오픈 드림", "오픈 드림으로 배려 필요로 하지 않습니다"]],
+ ["SUB",["케이브덕 '찬양이♡' 오픈 드림","오픈 드림으로 배려 필요로 하지 않습니다"]],
  ["NG",[
   "짤뽑계, 제작위주계",
   "박제(싸불), 공론화 등",
@@ -180,7 +166,7 @@ var ABOUT=[
 ];
 
 var PAIR={
- label:"강아, 200", /* 페어 이름 아래 작은 글씨 (비우면 안 보임) */
+ label:"강아, 200",
  since:"2026-07-25",
  people:[
   {name:"이강리",photo:"https://i.imgur.com/AodZU6T.png",
@@ -202,10 +188,9 @@ var MESSAGES=[
  {from:"백아은",text:"?"}
 ];
 
-/* PAIR2 (두 번째 페어 - 내용은 자유롭게 바꾸세요) */
 var PAIR2={
- label:"냥쏨, 404", /* ← 냥쏨 탭에 보일 문구로 바꾸세요 */
- image:"https://i.imgur.com/IAHGr9F.png", /* 상단 사진 주소 (비우면 안 보임) */
+ label:"냥쏨, 404",
+ image:"https://i.imgur.com/IAHGr9F.png",
  since:"2026-11-22",
  people:[
   {name:"금찬양",photo:"https://i.imgur.com/4BkOkQH.png",
@@ -216,6 +201,7 @@ var PAIR2={
    note:"“여기에 한마디를 적어주세요.”"}
  ]
 };
+
 var MESSAGES2=[
  {from:"백소미",text:"음, 소독약이 따가운 거밖에 없네."},
  {from:"백소미",text:"조금 쓰라릴 텐데 참을 수 있지?"},
@@ -237,12 +223,12 @@ var LINKS=[
 var LIST_NOTE="아래 캐릭터를 메인으로 ♡하시는 분은 받지 않습니다.";
 var LIST=[
  ["AFTERMESS","9"],["괴물갱생프로젝트","지온"],["THEMIS","시우하"],["FEARLESS","바이퍼"],
- ["MO1", "세븐, 한야"],["ACCORD","TAIPAN-6"],["EOC","다니엘, 메이데이"],
+ ["MO1","세븐, 한야"],["ACCORD","TAIPAN-6"],["EOC","다니엘, 메이데이"],
  ["ARCH","블루, 에덴, 카토, 코드, 퓨어"],
  ["SERAPHIX","곽두철, 디비언트, 마르카, 버스데이, 에테르, 카니발"],
  ["@ohnyu","차재현"],["@YORUWA","공팀장"],["@미치내스키","이이노 겐시"],
- ["@힉힉","자이든 윈터스"],["@sugar","시라이시 미오"],["@kit","서미르, 임찬희"],["@염굿","김경팔백세, 서해준"],
- ["@kokori","제작자님 캐릭터 전부"]
+ ["@힉힉","자이든 윈터스"],["@sugar","시라이시 미오"],["@kit","서미르, 임찬희"],
+ ["@염굿","김경팔백세, 서해준"],["@kokori","제작자님 캐릭터 전부"]
 ];
 
 var ASCII=[
@@ -255,8 +241,6 @@ var ASCII=[
  "　 /⌒ づ⊂⌒ヽ",
  ""
 ];
-
-/* ▲ 여기까지 수정 */
 
 function $(i){return document.getElementById(i)}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -273,8 +257,6 @@ function rows(a){return a.map(function(r){return '<div class="row"><span>'+esc(r
 function lines(a){return a.map(function(t){return '<p>'+(t?esc(t):"&nbsp;")+'</p>'}).join("")}
 function about(k){return ABOUT.filter(function(a){return a[0]===k})[0][1]}
 
-var P=PAIR.people;
-
 function profWin(title,name,tag,src,r){
  return win(title,'<div class="prof"><div class="col"><div class="ph">'+photo(src)+'</div><div class="nm">'+esc(name)+'</div>'+(tag?'<div class="tag">'+esc(tag)+'</div>':"")+'</div><div class="dash"></div><div class="col" style="padding-top:6px">'+rows(r)+'</div></div>',"np")
 }
@@ -288,11 +270,11 @@ function side(withBottom){
   +(withBottom?win("▣ now_IMG_5483",'<img class="hero" src="'+esc(PHOTOS.bottom)+'" alt="" onerror="this.remove()">',"np"):"")
 }
 
-/* 페어 메뉴: pair1 / pair2 */
 var PAIRS={
  pair1:{d:PAIR,msg:MESSAGES,top:PHOTOS.pairTop,bottom:true,memo:true},
  pair2:{d:PAIR2,msg:MESSAGES2,top:PAIR2.image,bottom:false,memo:false}
 };
+
 function pairPage(k){
  var o=PAIRS[k],pp=o.d.people;
  var left=pp.map(function(m){
@@ -324,6 +306,8 @@ var pages={
  }
 };
 
+var TAB_NAMES={about:"about",pair1:"강아",pair2:"냥쏨",list:"list"};
+
 function show(id){
  [].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.id===id)});
  var p=pages[id]();
@@ -344,9 +328,11 @@ function show(id){
 }
 
 $("topL").textContent="⌂ "+HOME.title;
-(function(){var d=new Date();$("topR").textContent=d.getFullYear()+". "+(d.getMonth()+1)+". "+d.getDate()})();
+(function(){
+ var d=new Date();
+ $("topR").textContent=d.getFullYear()+". "+(d.getMonth()+1)+". "+d.getDate()
+})();
 
-var TAB_NAMES={about:"about",pair1:"강아",pair2:"냥쏨",list:"list"}; /* 버튼에 보이는 이름 */
 ["about","pair1","pair2","list"].forEach(function(id){
  var b=document.createElement("button");
  b.type="button";b.textContent=TAB_NAMES[id];b.dataset.id=id;
@@ -356,13 +342,18 @@ var TAB_NAMES={about:"about",pair1:"강아",pair2:"냥쏨",list:"list"}; /* 버�
 
 show("about");
 
-/* 잠금화면 */
 (function(){
- var REMEMBER=false; /* true면 한 번 입장한 탭에서는 새로고침해도 대문 생략 */
+ var REMEMBER=false;
  var PASS=["냐냐냥","냐냐냥!","냐냐냥!!","냐냐냥!!!","냐냐냥!!!!","핀이사랑해","사랑해"];
  var gate=$("gate"),inp=$("gPw"),go=$("gGo"),form=$("gForm"),note=$("gNote"),noteHTML=note.innerHTML;
 
- try{ if(REMEMBER && sessionStorage.getItem("gate")==="1"){ gate.remove(); document.body.classList.remove("locked"); return } }catch(e){}
+ try{
+  if(REMEMBER&&sessionStorage.getItem("gate")==="1"){
+   gate.remove();
+   document.body.classList.remove("locked");
+   return
+  }
+ }catch(e){}
 
  var DAYS=["일","월","화","수","목","금","토"];
  function pad(n){return n<10?"0"+n:""+n}
@@ -375,10 +366,11 @@ show("about");
  var timer=setInterval(tick,1000);
 
  var done=false;
- function open(){
-  if(done)return; done=true;
+ function openGate(){
+  if(done)return;
+  done=true;
   clearInterval(timer);
-  try{ sessionStorage.setItem("gate","1") }catch(e){}
+  try{sessionStorage.setItem("gate","1")}catch(e){}
   gate.classList.add("out");
   document.body.classList.remove("locked");
   setTimeout(function(){gate.remove()},750)
@@ -388,8 +380,13 @@ show("about");
  var tm;
  function check(){
   var v=norm(inp.value);
-  if(PASS.some(function(p){return norm(p)===v})){ open(); return }
-  form.classList.remove("no"); void form.offsetWidth; form.classList.add("no");
+  if(PASS.some(function(p){return norm(p)===v})){
+   openGate();
+   return
+  }
+  form.classList.remove("no");
+  void form.offsetWidth;
+  form.classList.add("no");
   note.textContent="거절되었습니다... (  т◽т)";
   inp.value="";
   clearTimeout(tm);
@@ -403,4 +400,3 @@ show("about");
 </script>
 </body>
 </html>
-</s_t3>
