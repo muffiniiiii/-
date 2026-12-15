@@ -7,7 +7,6 @@
 <title>Muffin...</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
@@ -17,7 +16,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 p{margin:0}
 a{color:inherit}
 .hidden{display:none!important}
-
 .card{container:card/inline-size;max-width:1020px;margin:auto;border-radius:22px;border:1.5px solid #909090;overflow:hidden;background:radial-gradient(rgba(132,132,132,.38) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(165deg,#f8f8f8,#e5e5e5 55%,#dbdbdb);box-shadow:0 14px 34px rgba(103,103,103,.28)}
 .bar{background:linear-gradient(#fff,#ececec);padding:9px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #b8b8b8}
 .dots{display:flex;gap:4px}
@@ -29,7 +27,6 @@ a{color:inherit}
 .pad{padding:14px 14px 16px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#4d4d4d;margin:0 0 10px}
 .top span{background:linear-gradient(#fff,#e6e6e6);border:1px solid #b5b5b5;border-radius:999px;padding:2px 12px;box-shadow:0 2px 4px rgba(95,95,95,.2),inset 0 1px 0 #fff}
-
 .dev{background:linear-gradient(#ebebeb,#d6d6d6);border:1.5px solid #fff;border-radius:18px;padding:9px;box-shadow:0 0 0 1px #b1b1b1,0 6px 12px rgba(95,95,95,.25);margin-bottom:12px}
 .lcd{background:#bfbfbf;border:2px solid #939393;border-radius:11px;box-shadow:inset 0 2px 4px rgba(0,0,0,.28);padding:9px 12px;display:flex;gap:10px}
 .lcd .c{flex:1;min-width:0}
@@ -37,13 +34,11 @@ a{color:inherit}
 .v{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;font-weight:700;color:#303030;margin-top:3px;overflow-wrap:anywhere}
 .s{font-size:8px;color:#5f5f5f;margin-top:1px}
 .sep{width:1px;background:#939393;opacity:.5}
-
 .tabs,.links{display:flex;gap:8px;margin-bottom:12px}
 .tabs button,.links a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:linear-gradient(#fdfdfd,#d1d1d1);border:1.5px solid #9d9d9d;border-radius:10px;padding:8px 4px;font-size:10px;font-weight:700;color:#4d4d4d;line-height:1.4;box-shadow:0 3px 0 #aaa,inset 0 1px 0 #fff}
 .links a small{font-size:8px;font-weight:400;color:#888}
 .tabs button.on{background:linear-gradient(#c9c9c9,#e2e2e2);box-shadow:inset 0 2px 4px rgba(0,0,0,.28);transform:translateY(3px)}
 .links a:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.28)}
-
 .win{border:1px solid #909090;border-radius:8px;background:#fafafa;overflow:hidden;box-shadow:3px 3px 0 rgba(135,135,135,.35);margin-bottom:12px}
 .wt{background:linear-gradient(#efefef,#c8c8c8);padding:4px 8px;display:flex;justify-content:space-between;font-size:9px;color:#585858}
 .wt b{font-weight:400;letter-spacing:2px}
@@ -77,7 +72,225 @@ pre{margin:0;font-family:"GalmuriMono11","Galmuri11",ui-monospace,Menlo,Consolas
 .wb.tall{max-height:520px}
 #c3 .links{flex-direction:column}
 @container card (max-width:760px){.cols,.cols.two{grid-template-columns:1fr}#c3 .links{flex-direction:row}}
-
+/* PROMPT BUTTON */
+.prompt-trigger{
+ display:block;
+ width:100%;
+ margin:-5px 0 12px;
+ padding:6px 10px;
+ border:1px solid #aaa;
+ border-radius:6px;
+ background:linear-gradient(#fff,#dedede);
+ box-shadow:0 2px 0 #aaa,inset 0 1px 0 #fff;
+ font-size:9px;
+ letter-spacing:1px;
+ color:#666;
+ text-align:center;
+}
+.prompt-trigger:active{
+ transform:translateY(2px);
+ box-shadow:none;
+}
+.prompt-trigger span{
+ margin-right:5px;
+ color:#888;
+}
+/* PROMPT WINDOW */
+#promptModal{
+ position:fixed;
+ inset:0;
+ z-index:200;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ background:rgba(40,40,40,.38);
+ backdrop-filter:blur(2px);
+ -webkit-backdrop-filter:blur(2px);
+}
+#promptModal.hidden{display:none!important}
+.prompt-window{
+ width:min(100%,430px);
+ max-height:min(85svh,680px);
+ overflow:hidden;
+ border:1.5px solid #888;
+ border-radius:10px;
+ background:linear-gradient(#f8f8f8,#e4e4e4);
+ box-shadow:0 12px 35px rgba(0,0,0,.3),inset 0 1px 0 #fff;
+ animation:promptOpen .18s ease-out;
+}
+@keyframes promptOpen{
+ from{opacity:0;transform:scale(.96) translateY(8px)}
+ to{opacity:1;transform:scale(1) translateY(0)}
+}
+.prompt-titlebar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding:7px 10px;
+ background:linear-gradient(#f3f3f3,#c9c9c9);
+ border-bottom:1px solid #aaa;
+ font-size:10px;
+ color:#555;
+}
+.prompt-titlebar span:first-child{
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.prompt-close{
+ width:22px;
+ height:20px;
+ flex-shrink:0;
+ padding:0;
+ border:1px solid #999;
+ border-radius:4px;
+ background:linear-gradient(#fff,#ddd);
+ font-size:12px;
+ line-height:1;
+}
+.prompt-subtitle{
+ padding:5px 10px;
+ border-bottom:1px solid #ddd;
+ font-size:8px;
+ color:#999;
+ letter-spacing:1px;
+}
+.prompt-content{
+ padding:12px;
+ max-height:calc(min(85svh,680px) - 65px);
+ overflow-y:auto;
+}
+.prompt-section{
+ margin-bottom:13px;
+}
+.prompt-section:last-child{margin-bottom:0}
+.prompt-label{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:5px;
+ font-size:9px;
+ letter-spacing:1px;
+ color:#777;
+}
+.prompt-label small{
+ font-size:8px;
+ color:#aaa;
+ letter-spacing:0;
+}
+.prompt-label em{
+ font-style:normal;
+ margin-left:6px;
+ padding:1px 7px;
+ border:1px solid #bbb;
+ border-radius:999px;
+ background:#ececec;
+ color:#777;
+ font-size:8px;
+ letter-spacing:0;
+}
+.prompt-text{
+ display:block;
+ width:100%;
+ min-height:105px;
+ max-height:220px;
+ resize:vertical;
+ padding:9px;
+ border:1px solid #c3c3c3;
+ border-radius:5px;
+ outline:none;
+ background:#fafafa;
+ box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
+ font-family:"Galmuri11","Pretendard",sans-serif;
+ font-size:10px;
+ line-height:1.7;
+ color:#444;
+}
+.prompt-text::placeholder{color:#bbb}
+.prompt-copy{
+ display:block;
+ margin:7px 0 0 auto;
+ padding:4px 14px;
+ border:1px solid #aaa;
+ border-radius:5px;
+ background:linear-gradient(#fff,#d5d5d5);
+ box-shadow:0 2px 0 #aaa;
+ font-size:9px;
+ letter-spacing:1px;
+ color:#666;
+}
+.prompt-copy:active{
+ transform:translateY(2px);
+ box-shadow:none;
+}
+.prompt-copy:disabled{
+ opacity:.4;
+ cursor:default;
+}
+.prompt-footer{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-top:12px;
+ padding-top:9px;
+ border-top:1px dotted #bbb;
+}
+.prompt-hint{
+ font-size:8px;
+ color:#999;
+}
+.prompt-done{
+ padding:5px 16px;
+ border:1px solid #999;
+ border-radius:5px;
+ background:linear-gradient(#fff,#d4d4d4);
+ box-shadow:0 2px 0 #aaa;
+ font-size:9px;
+ color:#555;
+}
+.prompt-done:active{
+ transform:translateY(2px);
+ box-shadow:none;
+}
+/* TOAST */
+#toast{
+ position:fixed;
+ left:50%;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 40px);
+ transform:translate(-50%,16px);
+ z-index:300;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:10px 18px;
+ border:1.5px solid #888;
+ border-radius:10px;
+ background:linear-gradient(#fff,#dcdcdc);
+ box-shadow:3px 3px 0 rgba(120,120,120,.45),0 8px 20px rgba(0,0,0,.25);
+ font-size:11px;
+ color:#444;
+ white-space:nowrap;
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .2s,transform .2s;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast b{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ width:16px;
+ height:16px;
+ border-radius:50%;
+ background:#7d7d7d;
+ color:#fff;
+ font-size:10px;
+ font-weight:400;
+}
+#toast.err b{background:#b05a5a}
 #gate{position:relative;z-index:100;min-height:min(100svh,640px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:200px;padding:80px 20px 60px;background:radial-gradient(rgba(132,132,132,.3) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(#f7f7f7,#dadada);color:#333;overflow:hidden;user-select:none;-webkit-user-select:none;transition:opacity .7s ease,transform .7s ease,filter .7s ease}
 body.locked{padding:0}
 body.locked .card{display:none}
@@ -98,11 +311,15 @@ body.locked .card{display:none}
 .g-form.no{animation:gshake .4s}
 @keyframes gshake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .g-note{font-size:11px;color:#777;text-align:center;line-height:1.6;text-shadow:0 1px 0 #fff}
+@media(max-width:480px){
+ body{padding:12px 8px}
+ .pad{padding:11px 10px 13px}
+ .prompt-content{padding:10px}
+ .prompt-text{min-height:95px}
+}
 </style>
 </head>
-
 <body class="locked">
-
 <div id="gate" role="dialog" aria-label="입장">
  <div class="g-bar"><span>▶ Muffin.exe</span><span style="letter-spacing:2px">_ □ ×</span></div>
  <div class="g-mid">
@@ -117,7 +334,6 @@ body.locked .card{display:none}
   <div class="g-note" id="gNote">핀이가 궁금하다면 냐냐냥!!!!을 입력하세요 :)<br>이 외의 답변은 거절로 인식됩니다.</div>
  </div>
 </div>
-
 <div class="card">
  <div class="bar">
   <div class="dots"><i></i><i></i><i></i></div>
@@ -137,18 +353,27 @@ body.locked .card{display:none}
   <div class="cols" id="cols"><div id="c1"></div><div id="c2"></div><div id="c3"></div></div>
  </div>
 </div>
-
+<!-- PROMPT MODAL -->
+<div id="promptModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="promptTitle">
+ <div class="prompt-window">
+  <div class="prompt-titlebar">
+   <span id="promptTitle">CHARACTER_PROMPT.exe</span>
+   <button class="prompt-close" id="promptX" type="button" aria-label="닫기">×</button>
+  </div>
+  <div class="prompt-subtitle">CHARACTER DATA / PROMPT ARCHIVE</div>
+  <div class="prompt-content" id="promptContent"></div>
+ </div>
+</div>
+<!-- COPY TOAST -->
+<div id="toast" role="status" aria-live="polite"><b id="toastIcon">✓</b><span id="toastMsg"></span></div>
 <script>
 var PHOTOS={
  main:"https://i.imgur.com/2u2CnGl.png",
  pairTop:"https://i.imgur.com/dHeEsmE.png",
  bottom:"https://i.imgur.com/Yh829Gm.png"
 };
-
 var HOME={title:"Muffin... ( ✌︎ •⌄•)",image:PHOTOS.main};
-
 var ME_ROWS=[["name","핀이"],["id","@muffiniiiii"],["age","성인"]];
-
 var ABOUT=[
  ["ME",["핀이"]],
  ["INFO",["성인 여성","AI 채팅, 이미지 소비 계정","찍먹 多 (온리 트친 정실 제외)"]],
@@ -164,7 +389,6 @@ var ABOUT=[
   "성향이 맞지 않는다고 느껴지거나 보고 싶지 않은 계정의 유입이 잦으면 블블 또는 블락하고 있습니다. 개인적인 편의를 위한 것이며, 대부분 큰 의미를 두고 하는 행동은 아니니 부디 깊게 생각하지 말아 주세요! ㅠㅠ"
  ]]
 ];
-
 var PAIR={
  label:"강아, 200",
  since:"2026-07-25",
@@ -177,7 +401,6 @@ var PAIR={
    note:"“나를 어둠 속에서 꺼내줘서, 그리고 내 곁에 머물러줘서 고마워. 앞으로도 내 작은 우주를 가득 채워줘. 많이 좋아해, 정말로.”"}
  ]
 };
-
 var MESSAGES=[
  {from:"이강리",text:"아 어떡하지 마누라 너무 좋아"},
  {from:"이강리",text:"우리 졸업하면 결혼하자"},
@@ -187,7 +410,6 @@ var MESSAGES=[
  {from:"이강리",text:"칭찬이가 누군데"},
  {from:"백아은",text:"?"}
 ];
-
 var PAIR2={
  label:"냥쏨, 404",
  image:"https://i.imgur.com/IAHGr9F.png",
@@ -201,7 +423,6 @@ var PAIR2={
    note:"“여기에 한마디를 적어주세요.”"}
  ]
 };
-
 var MESSAGES2=[
  {from:"백소미",text:"음, 소독약이 따가운 거밖에 없네."},
  {from:"백소미",text:"조금 쓰라릴 텐데 참을 수 있지?"},
@@ -213,13 +434,11 @@ var MESSAGES2=[
  {from:"백소미",text:"포비돈이라 알코올 안 들어갔는데……."},
  {from:"백소미",text:"그리구 도수가 아니고 농도라고 해야지."}
 ];
-
 var LINKS=[
  ["X","https://twitter.com/muffiniiiii","@muffiniiiii"],
  ["Playlist","https://music.apple.com/kr/playlist/overprotective/pl.u-zPyLmZYFeJepkKg","강리&아은"],
  ["Playlist","https://music.apple.com/kr/playlist/%E4%BD%95%E3%81%8B%E7%B4%94%E6%84%9B%E3%81%98%E3%82%83%E3%81%AA%E3%81%84/pl.u-zPyLmq6ueJepkKg","찬양&소미"]
 ];
-
 var LIST_NOTE="아래 캐릭터를 메인으로 ♡하시는 분은 받지 않습니다.";
 var LIST=[
  ["AFTERMESS","9"],["괴물갱생프로젝트","지온"],["THEMIS","시우하"],["FEARLESS","바이퍼"],
@@ -230,7 +449,31 @@ var LIST=[
  ["@힉힉","자이든 윈터스"],["@sugar","시라이시 미오"],["@kit","서미르, 임찬희"],
  ["@염굿","김경팔백세, 서해준"],["@kokori","제작자님 캐릭터 전부"]
 ];
-
+/* CHARACTER PROMPTS
+   각 캐릭터의 appearance / outfit에 프롬프트를 입력하면 돼.
+*/
+var PROMPTS={
+ kangri:{
+  name:"LEE KANGRI",
+  appearance:"boy, aged up, black eyes, almond-shaped eyes, upterned eyes, warm tan skin, messy black hair, short hair, fluffy hair, slightly messy back hair, 0.7::Black hair tinged with green::, lean athletic build, broad shoulders",
+  outfit:"oversized fit, black distressed graphic t-shirt, dark gray wide-leg cargo pants, black studded belt, black chunky platform sneakers"
+ },
+ aeun:{
+  name:"BAEK AEUN",
+  appearance:"girl, pale skin, black hair, long straight hair, blunt bangs, ash purple eyes, upturned eyes, long eyelashes, small beauty mark under the left eye, medium breasts",
+  outfit:"faded purple graphic zip-up hoodie, gray striped camisole, charcoal gray pleated mini skirt, striped knee-high socks, oversized white slouchy leg warmers, black platform sneakers"
+ },
+ chanyang:{
+  name:"GEUM CHANYANG",
+  appearance:"boy, short spiky hair, messy hair, blonde hair, dark roots, hair between eyes, ember brown eyes, sharp eyes, tsurime, fangs, [생략 가능 open mouth, tongue out, tongue piercing], multiple ear piercings, ear piercing, mole under eye, mole on cheek, tan skin, collarbone",
+  outfit:"black tank top, grey-blue coveralls, unzipped, open collar, rolled-up sleeves, badge, pin, id card, lanyard, utility belt, carabiner, keychain, cargo pants"
+ },
+ somi:{
+  name:"BAEK SOMI",
+  appearance:"girl, long hair, pale mint gray hair, muted pastel mint hair, subtle gray undertone, soft wavy hair, blunt bangs, clear gray-brown eyes, droopy eyes, fair skin, medium breasts",
+  outfit:"cool gray polka dot puff sleeve blouse, short sleeve blouse, cap sleeve blouse, delicate shirring details, white lace trim inner shirt, dark charcoal shorts, delicate silver necklace"
+ }
+};
 var ASCII=[
  "  .---------------.",
  "  |  안뇽하세...  |",
@@ -241,7 +484,6 @@ var ASCII=[
  "　 /⌒ づ⊂⌒ヽ",
  ""
 ];
-
 function $(i){return document.getElementById(i)}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function dday(s){
@@ -256,9 +498,13 @@ function photo(src){return src?'<img src="'+esc(src)+'" alt="" onerror="this.rem
 function rows(a){return a.map(function(r){return '<div class="row"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'}).join("")}
 function lines(a){return a.map(function(t){return '<p>'+(t?esc(t):"&nbsp;")+'</p>'}).join("")}
 function about(k){return ABOUT.filter(function(a){return a[0]===k})[0][1]}
-
-function profWin(title,name,tag,src,r){
- return win(title,'<div class="prof"><div class="col"><div class="ph">'+photo(src)+'</div><div class="nm">'+esc(name)+'</div>'+(tag?'<div class="tag">'+esc(tag)+'</div>':"")+'</div><div class="dash"></div><div class="col" style="padding-top:6px">'+rows(r)+'</div></div>',"np")
+/* PROFILE WINDOW + PROMPT BUTTON */
+function profWin(title,name,tag,src,r,promptId){
+ var html=win(title,'<div class="prof"><div class="col"><div class="ph">'+photo(src)+'</div><div class="nm">'+esc(name)+'</div>'+(tag?'<div class="tag">'+esc(tag)+'</div>':"")+'</div><div class="dash"></div><div class="col" style="padding-top:6px">'+rows(r)+'</div></div>',"np");
+ if(promptId){
+  html+='<button type="button" class="prompt-trigger" data-prompt="'+esc(promptId)+'"><span>▣</span> PROMPT</button>';
+ }
+ return html;
 }
 function linksHTML(){
  return '<div class="links">'+LINKS.filter(function(l){return l[1]}).map(function(l){
@@ -269,23 +515,140 @@ function side(withBottom){
  return win("▣ hello.txt",'<pre>'+esc(ASCII.join("\n"))+'</pre>')
   +(withBottom?win("▣ now_IMG_5483",'<img class="hero" src="'+esc(PHOTOS.bottom)+'" alt="" onerror="this.remove()">',"np"):"")
 }
-
 var PAIRS={
  pair1:{d:PAIR,msg:MESSAGES,top:PHOTOS.pairTop,bottom:true,memo:true},
  pair2:{d:PAIR2,msg:MESSAGES2,top:PAIR2.image,bottom:false,memo:false}
 };
-
+/* PAIR PAGE */
 function pairPage(k){
  var o=PAIRS[k],pp=o.d.people;
- var left=pp.map(function(m){
-  return profWin("♡ "+m.name+".exe",m.name,m.rows[3][1],m.photo,m.rows.slice(0,3))
-   +(o.memo?'<div class="memo"><b>✎ '+esc(m.name)+'의 메모</b><p>'+esc(m.note)+'</p></div>':"")
+ var ids=k==="pair1"?["kangri","aeun"]:["chanyang","somi"];
+ var left=pp.map(function(m,i){
+  return profWin(
+   "♡ "+m.name+".exe",
+   m.name,
+   m.rows[3][1],
+   m.photo,
+   m.rows.slice(0,3),
+   ids[i]
+  )
+  +(o.memo?'<div class="memo"><b>✎ '+esc(m.name)+'의 메모</b><p>'+esc(m.note)+'</p></div>':"")
  }).join("");
  var chat=o.msg.map(function(m){return '<p>'+esc(m.from)+'&gt; '+esc(m.text)+'</p>'}).join("");
  var hero=o.top?win("▣ together.jpg",'<img class="hero" src="'+esc(o.top)+'" alt="" onerror="this.remove()">',"np"):"";
  return [left,hero+win("✉ Chat.log",chat,"sc"),side(o.bottom)+linksHTML()]
 }
-
+/* PROMPT MODAL */
+function promptSection(title,key,value,note){
+ var id="prompt-"+key;
+ var filled=!!value;
+ return `
+  <div class="prompt-section">
+   <div class="prompt-label">
+    <span>${title}${note?`<em>${note}</em>`:""}</span>
+    <small>${filled?"REGISTERED":"EMPTY"}</small>
+   </div>
+   <textarea
+    class="prompt-text"
+    id="${id}"
+    readonly
+    placeholder="아직 등록된 프롬프트가 없습니다."
+   >${esc(value)}</textarea>
+   <button
+    type="button"
+    class="prompt-copy"
+    data-copy="${id}"
+    ${filled?"":"disabled"}
+   >COPY</button>
+  </div>
+ `;
+}
+function openPrompt(id){
+ var p=PROMPTS[id];
+ if(!p)return;
+ $("promptTitle").textContent=p.name+"_PROMPT.exe";
+ $("promptContent").innerHTML=
+  promptSection("APPEARANCE","appearance",p.appearance)+
+  promptSection("OUTFIT","outfit",p.outfit,"생략 가능")+
+  '<div class="prompt-footer">'+
+   '<span class="prompt-hint">CHARACTER DATA / '+esc(p.name)+'</span>'+
+   '<button type="button" class="prompt-done" id="promptDone">CLOSE</button>'+
+  '</div>';
+ $("promptModal").classList.remove("hidden");
+ document.body.style.overflow="hidden";
+ $("promptX").focus();
+}
+function closePrompt(){
+ $("promptModal").classList.add("hidden");
+ document.body.style.overflow="";
+}
+$("promptModal").addEventListener("click",function(e){
+ if(e.target===$("promptModal"))closePrompt();
+});
+$("promptX").addEventListener("click",closePrompt);
+$("promptContent").addEventListener("click",function(e){
+ if(e.target.id==="promptDone")closePrompt();
+});
+/* TOAST */
+var toastTimer;
+function showToast(msg,ok){
+ var t=$("toast");
+ $("toastMsg").textContent=msg;
+ $("toastIcon").textContent=ok?"✓":"!";
+ t.classList.toggle("err",!ok);
+ t.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(function(){t.classList.remove("show")},1800);
+}
+/* COPY BUTTON */
+function copyText(text){
+ if(navigator.clipboard&&window.isSecureContext){
+  return navigator.clipboard.writeText(text);
+ }
+ return new Promise(function(resolve,reject){
+  var temp=document.createElement("textarea");
+  temp.value=text;
+  temp.style.position="fixed";
+  temp.style.opacity="0";
+  document.body.appendChild(temp);
+  temp.select();
+  try{
+   var success=document.execCommand("copy");
+   document.body.removeChild(temp);
+   success?resolve():reject();
+  }catch(e){
+   document.body.removeChild(temp);
+   reject(e);
+  }
+ });
+}
+$("promptContent").addEventListener("click",function(e){
+ var btn=e.target.closest("[data-copy]");
+ if(!btn)return;
+ var area=$(btn.dataset.copy);
+ if(!area||!area.value)return;
+ var original=btn.textContent;
+ copyText(area.value).then(function(){
+  btn.textContent="COPIED!";
+  showToast("복사되었어요♡",true);
+  setTimeout(function(){btn.textContent=original},1200);
+ }).catch(function(){
+  btn.textContent="FAILED";
+  showToast("복사에 실패했어요 ㅠㅠ",false);
+  setTimeout(function(){btn.textContent=original},1200);
+ });
+});
+/* PROMPT OPEN BUTTON */
+document.addEventListener("click",function(e){
+ var btn=e.target.closest("[data-prompt]");
+ if(!btn)return;
+ openPrompt(btn.dataset.prompt);
+});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&!$("promptModal").classList.contains("hidden")){
+  closePrompt();
+ }
+});
 var pages={
  about:function(){
   var notes=["ME","INFO","MAIN","SUB"].map(function(k){return '<div class="lb">'+k+'</div>'+lines(about(k))}).join("");
@@ -305,9 +668,7 @@ var pages={
   ]
  }
 };
-
 var TAB_NAMES={about:"about",pair1:"강아",pair2:"냥쏨",list:"list"};
-
 function show(id){
  [].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.id===id)});
  var p=pages[id]();
@@ -326,27 +687,24 @@ function show(id){
  $("cols").className="cols"+(p[0]?"":" two");
  $("url").textContent="https://muffin.home · "+TAB_NAMES[id];
 }
-
 $("topL").textContent="⌂ "+HOME.title;
 (function(){
  var d=new Date();
  $("topR").textContent=d.getFullYear()+". "+(d.getMonth()+1)+". "+d.getDate()
 })();
-
 ["about","pair1","pair2","list"].forEach(function(id){
  var b=document.createElement("button");
- b.type="button";b.textContent=TAB_NAMES[id];b.dataset.id=id;
+ b.type="button";
+ b.textContent=TAB_NAMES[id];
+ b.dataset.id=id;
  b.onclick=function(){show(id)};
  $("tabs").appendChild(b)
 });
-
 show("about");
-
 (function(){
  var REMEMBER=false;
  var PASS=["냐냐냥","냐냐냥!","냐냐냥!!","냐냐냥!!!","냐냐냥!!!!","핀이사랑해","사랑해"];
  var gate=$("gate"),inp=$("gPw"),go=$("gGo"),form=$("gForm"),note=$("gNote"),noteHTML=note.innerHTML;
-
  try{
   if(REMEMBER&&sessionStorage.getItem("gate")==="1"){
    gate.remove();
@@ -354,7 +712,6 @@ show("about");
    return
   }
  }catch(e){}
-
  var DAYS=["일","월","화","수","목","금","토"];
  function pad(n){return n<10?"0"+n:""+n}
  function tick(){
@@ -364,7 +721,6 @@ show("about");
  }
  tick();
  var timer=setInterval(tick,1000);
-
  var done=false;
  function openGate(){
   if(done)return;
@@ -375,7 +731,6 @@ show("about");
   document.body.classList.remove("locked");
   setTimeout(function(){gate.remove()},750)
  }
-
  function norm(t){return t.replace(/！/g,"!").replace(/\s+/g,"")}
  var tm;
  function check(){
@@ -394,7 +749,10 @@ show("about");
  }
  go.addEventListener("click",check);
  inp.addEventListener("keydown",function(e){
-  if(e.key==="Enter"){e.preventDefault();check()}
+  if(e.key==="Enter"){
+   e.preventDefault();
+   check()
+  }
  })
 })();
 </script>
