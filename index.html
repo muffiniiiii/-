@@ -72,6 +72,24 @@ pre{margin:0;font-family:"GalmuriMono11","Galmuri11",ui-monospace,Menlo,Consolas
 .wb.tall{max-height:520px}
 #c3 .links{flex-direction:column}
 @container card (max-width:760px){.cols,.cols.two{grid-template-columns:1fr}#c3 .links{flex-direction:row}}
+/* BGM PLAYER */
+#bgm{margin:12px 0 0}
+.bgm-top{display:flex;align-items:center;gap:10px}
+.bgm-disc{flex-shrink:0;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;background:radial-gradient(circle at 50% 50%,#eee 0 3px,#8d8d8d 4px,#a9a9a9 60%,#7c7c7c);border:1.5px solid #8a8a8a;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.bgm-disc.spin{animation:bgmspin 3s linear infinite}
+@keyframes bgmspin{to{transform:rotate(360deg)}}
+.bgm-info{flex:1;min-width:0}
+.bgm-title{font-size:11px;font-weight:800;color:#3d3d3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgm-artist{font-size:9px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgm-time{flex-shrink:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;color:#666}
+.bgm-bar{height:10px;margin:9px 0;border:1px solid #9d9d9d;border-radius:999px;background:#e4e4e4;box-shadow:inset 0 1px 3px rgba(0,0,0,.2);overflow:hidden;cursor:pointer}
+.bgm-bar i{display:block;height:100%;width:0;background:linear-gradient(#bdbdbd,#8d8d8d)}
+.bgm-ctl{display:flex;align-items:center;gap:8px}
+.bgm-ctl button{width:38px;height:28px;padding:0;font-size:11px;background:linear-gradient(#fdfdfd,#d1d1d1);border:1.5px solid #9d9d9d;border-radius:8px;box-shadow:0 2px 0 #aaa,inset 0 1px 0 #fff;color:#4d4d4d}
+.bgm-ctl button:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.28)}
+.bgm-vol{flex:1;min-width:0;display:flex;align-items:center;gap:6px;margin-left:6px;font-size:10px;color:#888}
+.bgm-vol input{flex:1;min-width:0;max-width:140px;accent-color:#8d8d8d}
+#ytHolder{position:fixed;left:-9999px;top:0;width:200px;height:200px;overflow:hidden;pointer-events:none}
 /* PROMPT BUTTON */
 .prompt-trigger{
  display:block;
@@ -316,6 +334,8 @@ body.locked .card{display:none}
  .pad{padding:11px 10px 13px}
  .prompt-content{padding:10px}
  .prompt-text{min-height:95px}
+ .bgm-vol{display:none}
+ .bgm-ctl{justify-content:center}
 }
 </style>
 </head>
@@ -351,8 +371,27 @@ body.locked .card{display:none}
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="cols" id="cols"><div id="c1"></div><div id="c2"></div><div id="c3"></div></div>
+  <!-- BGM PLAYER (모든 탭에서 유지) -->
+  <div class="win" id="bgm">
+   <div class="wt"><span>♪ BGM.exe</span><b>_ □ ×</b></div>
+   <div class="wb">
+    <div class="bgm-top">
+     <div class="bgm-disc" id="bgmDisc">♪</div>
+     <div class="bgm-info"><div class="bgm-title" id="bgmTitle">NO TRACK</div><div class="bgm-artist" id="bgmArtist"></div></div>
+     <div class="bgm-time" id="bgmTime">0:00 / 0:00</div>
+    </div>
+    <div class="bgm-bar" id="bgmBar"><i id="bgmFill"></i></div>
+    <div class="bgm-ctl">
+     <button type="button" id="bgmPrev" aria-label="이전 곡">⏮</button>
+     <button type="button" id="bgmPlay" aria-label="재생/일시정지">▶</button>
+     <button type="button" id="bgmNext" aria-label="다음 곡">⏭</button>
+     <div class="bgm-vol"><span>VOL</span><input type="range" id="bgmVol" min="0" max="100" value="60" aria-label="볼륨"></div>
+    </div>
+   </div>
+  </div>
  </div>
 </div>
+<div id="ytHolder"><div id="ytPlayer"></div></div>
 <!-- PROMPT MODAL -->
 <div id="promptModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="promptTitle">
  <div class="prompt-window">
@@ -449,6 +488,18 @@ var LIST=[
  ["@힉힉","자이든 윈터스"],["@sugar","시라이시 미오"],["@kit","서미르, 임찬희"],
  ["@염굿","김경팔백세, 서해준"],["@kokori","제작자님 캐릭터 전부"]
 ];
+/* ★ BGM 곡 목록
+   id = 유튜브 영상 주소의 v= 뒤 11글자 (예: youtube.com/watch?v=abcDEF12345 → "abcDEF12345")
+   아래 형태로 계속 추가하면 돼. 곡이 비어 있으면 플레이어는 NO TRACK으로 보여.
+   예) {id:"abcDEF12345",title:"곡 제목",artist:"가수"},
+*/
+var TRACKS=[
+ {id:"69gIrijXC5I",title:"364",artist:"YENA"}
+ {id:"BDuoe3S5iy8",title:"上海ハニー",artist:"ORANGE RANGE"}
+ {id:"T_-0IR1e-w4",title:"jyagi",artist:"h3hyeon"}
+ {id:"WIZ89mvPJkM",title:"FAKE IT",artist:"izna"}
+];
+var AUTOPLAY=true; /* 입장 버튼 누르면 자동 재생 (false면 직접 ▶ 눌러야 함) */
 /* CHARACTER PROMPTS
    각 캐릭터의 appearance / outfit에 프롬프트를 입력하면 돼.
 */
@@ -649,6 +700,87 @@ document.addEventListener("keydown",function(e){
   closePrompt();
  }
 });
+/* BGM PLAYER (YouTube IFrame API) */
+var yt=null,ytReady=false,cur=0,isPlaying=false,wantPlay=false,errCount=0;
+function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function bgmUI(){
+ var t=TRACKS[cur];
+ $("bgmTitle").textContent=t?t.title:"NO TRACK";
+ $("bgmArtist").textContent=t?(t.artist||""):"TRACKS에 곡을 등록해 주세요";
+ $("bgmPlay").textContent=isPlaying?"⏸":"▶";
+ $("bgmDisc").classList.toggle("spin",isPlaying);
+}
+function bgmLoad(i,play){
+ if(!TRACKS.length)return;
+ cur=(i+TRACKS.length)%TRACKS.length;
+ $("bgmFill").style.width="0";
+ $("bgmTime").textContent="0:00 / 0:00";
+ bgmUI();
+ if(!ytReady){wantPlay=!!play;return}
+ if(play)yt.loadVideoById(TRACKS[cur].id);else yt.cueVideoById(TRACKS[cur].id);
+}
+function bgmToggle(){
+ if(!TRACKS.length){showToast("등록된 곡이 없어요",false);return}
+ if(!ytReady){wantPlay=!wantPlay;return}
+ if(isPlaying)yt.pauseVideo();
+ else if(yt.getPlayerState()===-1||yt.getPlayerState()===5)bgmLoad(cur,true);
+ else yt.playVideo();
+}
+function bgmStart(){
+ if(!AUTOPLAY||!TRACKS.length)return;
+ if(ytReady)bgmLoad(cur,true);else wantPlay=true;
+}
+$("bgmPlay").addEventListener("click",bgmToggle);
+$("bgmNext").addEventListener("click",function(){bgmLoad(cur+1,true)});
+$("bgmPrev").addEventListener("click",function(){
+ if(ytReady&&yt.getCurrentTime&&yt.getCurrentTime()>3)yt.seekTo(0,true);
+ else bgmLoad(cur-1,true);
+});
+$("bgmVol").addEventListener("input",function(){if(ytReady)yt.setVolume(+this.value)});
+$("bgmBar").addEventListener("click",function(e){
+ if(!ytReady||!yt.getDuration)return;
+ var r=this.getBoundingClientRect(),d=yt.getDuration();
+ if(d)yt.seekTo(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d,true);
+});
+setInterval(function(){
+ if(!ytReady||!isPlaying)return;
+ var d=yt.getDuration(),c=yt.getCurrentTime();
+ if(!d)return;
+ $("bgmFill").style.width=(c/d*100)+"%";
+ $("bgmTime").textContent=fmt(c)+" / "+fmt(d);
+},500);
+window.onYouTubeIframeAPIReady=function(){
+ yt=new YT.Player("ytPlayer",{
+  width:200,height:200,
+  playerVars:{playsinline:1,controls:0,rel:0,modestbranding:1,disablekb:1},
+  events:{
+   onReady:function(){
+    ytReady=true;
+    yt.setVolume(+$("bgmVol").value);
+    bgmLoad(cur,wantPlay);
+   },
+   onStateChange:function(e){
+    var s=e.data;
+    if(s===1){isPlaying=true;errCount=0}
+    else if(s===2||s===5||s===-1){isPlaying=false}
+    else if(s===0){isPlaying=false;bgmLoad(cur+1,true)}
+    bgmUI();
+   },
+   onError:function(){
+    errCount++;
+    showToast("재생할 수 없는 곡이에요",false);
+    if(errCount<TRACKS.length)setTimeout(function(){bgmLoad(cur+1,true)},800);
+    else{isPlaying=false;bgmUI()}
+   }
+  }
+ });
+};
+bgmUI();
+if(TRACKS.length){
+ var ytScript=document.createElement("script");
+ ytScript.src="https://www.youtube.com/iframe_api";
+ document.head.appendChild(ytScript);
+}
 var pages={
  about:function(){
   var notes=["ME","INFO","MAIN","SUB"].map(function(k){return '<div class="lb">'+k+'</div>'+lines(about(k))}).join("");
@@ -727,6 +859,7 @@ show("about");
   done=true;
   clearInterval(timer);
   try{sessionStorage.setItem("gate","1")}catch(e){}
+  bgmStart();
   gate.classList.add("out");
   document.body.classList.remove("locked");
   setTimeout(function(){gate.remove()},750)
