@@ -72,6 +72,7 @@ pre{margin:0;font-family:"GalmuriMono11","Galmuri11",ui-monospace,Menlo,Consolas
 .wb.tall{max-height:520px}
 #c3 .links{flex-direction:column}
 @container card (max-width:760px){.cols,.cols.two{grid-template-columns:1fr}#c3 .links{flex-direction:row}}
+
 /* BGM PLAYER */
 #bgm{margin:12px 0 0}
 .bgm-top{display:flex;align-items:center;gap:10px}
@@ -90,225 +91,44 @@ pre{margin:0;font-family:"GalmuriMono11","Galmuri11",ui-monospace,Menlo,Consolas
 .bgm-vol{flex:1;min-width:0;display:flex;align-items:center;gap:6px;margin-left:6px;font-size:10px;color:#888}
 .bgm-vol input{flex:1;min-width:0;max-width:140px;accent-color:#8d8d8d}
 #ytHolder{position:fixed;left:-9999px;top:0;width:200px;height:200px;overflow:hidden;pointer-events:none}
+
 /* PROMPT BUTTON */
-.prompt-trigger{
- display:block;
- width:100%;
- margin:-5px 0 12px;
- padding:6px 10px;
- border:1px solid #aaa;
- border-radius:6px;
- background:linear-gradient(#fff,#dedede);
- box-shadow:0 2px 0 #aaa,inset 0 1px 0 #fff;
- font-size:9px;
- letter-spacing:1px;
- color:#666;
- text-align:center;
-}
-.prompt-trigger:active{
- transform:translateY(2px);
- box-shadow:none;
-}
-.prompt-trigger span{
- margin-right:5px;
- color:#888;
-}
+.prompt-trigger{display:block;width:100%;margin:-5px 0 12px;padding:6px 10px;border:1px solid #aaa;border-radius:6px;background:linear-gradient(#fff,#dedede);box-shadow:0 2px 0 #aaa,inset 0 1px 0 #fff;font-size:9px;letter-spacing:1px;color:#666;text-align:center}
+.prompt-trigger:active{transform:translateY(2px);box-shadow:none}
+.prompt-trigger span{margin-right:5px;color:#888}
+
 /* PROMPT WINDOW */
-#promptModal{
- position:fixed;
- inset:0;
- z-index:200;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:18px;
- background:rgba(40,40,40,.38);
- backdrop-filter:blur(2px);
- -webkit-backdrop-filter:blur(2px);
-}
+#promptModal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(40,40,40,.38);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 #promptModal.hidden{display:none!important}
-.prompt-window{
- width:min(100%,430px);
- max-height:min(85svh,680px);
- overflow:hidden;
- border:1.5px solid #888;
- border-radius:10px;
- background:linear-gradient(#f8f8f8,#e4e4e4);
- box-shadow:0 12px 35px rgba(0,0,0,.3),inset 0 1px 0 #fff;
- animation:promptOpen .18s ease-out;
-}
-@keyframes promptOpen{
- from{opacity:0;transform:scale(.96) translateY(8px)}
- to{opacity:1;transform:scale(1) translateY(0)}
-}
-.prompt-titlebar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- padding:7px 10px;
- background:linear-gradient(#f3f3f3,#c9c9c9);
- border-bottom:1px solid #aaa;
- font-size:10px;
- color:#555;
-}
-.prompt-titlebar span:first-child{
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap;
-}
-.prompt-close{
- width:22px;
- height:20px;
- flex-shrink:0;
- padding:0;
- border:1px solid #999;
- border-radius:4px;
- background:linear-gradient(#fff,#ddd);
- font-size:12px;
- line-height:1;
-}
-.prompt-subtitle{
- padding:5px 10px;
- border-bottom:1px solid #ddd;
- font-size:8px;
- color:#999;
- letter-spacing:1px;
-}
-.prompt-content{
- padding:12px;
- max-height:calc(min(85svh,680px) - 65px);
- overflow-y:auto;
-}
-.prompt-section{
- margin-bottom:13px;
-}
+.prompt-window{width:min(100%,430px);max-height:min(85svh,680px);overflow:hidden;border:1.5px solid #888;border-radius:10px;background:linear-gradient(#f8f8f8,#e4e4e4);box-shadow:0 12px 35px rgba(0,0,0,.3),inset 0 1px 0 #fff;animation:promptOpen .18s ease-out}
+@keyframes promptOpen{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.prompt-titlebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 10px;background:linear-gradient(#f3f3f3,#c9c9c9);border-bottom:1px solid #aaa;font-size:10px;color:#555}
+.prompt-titlebar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prompt-close{width:22px;height:20px;flex-shrink:0;padding:0;border:1px solid #999;border-radius:4px;background:linear-gradient(#fff,#ddd);font-size:12px;line-height:1}
+.prompt-subtitle{padding:5px 10px;border-bottom:1px solid #ddd;font-size:8px;color:#999;letter-spacing:1px}
+.prompt-content{padding:12px;max-height:calc(min(85svh,680px) - 65px);overflow-y:auto}
+.prompt-section{margin-bottom:13px}
 .prompt-section:last-child{margin-bottom:0}
-.prompt-label{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:5px;
- font-size:9px;
- letter-spacing:1px;
- color:#777;
-}
-.prompt-label small{
- font-size:8px;
- color:#aaa;
- letter-spacing:0;
-}
-.prompt-label em{
- font-style:normal;
- margin-left:6px;
- padding:1px 7px;
- border:1px solid #bbb;
- border-radius:999px;
- background:#ececec;
- color:#777;
- font-size:8px;
- letter-spacing:0;
-}
-.prompt-text{
- display:block;
- width:100%;
- min-height:105px;
- max-height:220px;
- resize:vertical;
- padding:9px;
- border:1px solid #c3c3c3;
- border-radius:5px;
- outline:none;
- background:#fafafa;
- box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
- font-family:"Galmuri11","Pretendard",sans-serif;
- font-size:10px;
- line-height:1.7;
- color:#444;
-}
+.prompt-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:9px;letter-spacing:1px;color:#777}
+.prompt-label small{font-size:8px;color:#aaa;letter-spacing:0}
+.prompt-label em{font-style:normal;margin-left:6px;padding:1px 7px;border:1px solid #bbb;border-radius:999px;background:#ececec;color:#777;font-size:8px;letter-spacing:0}
+.prompt-text{display:block;width:100%;min-height:105px;max-height:220px;resize:vertical;padding:9px;border:1px solid #c3c3c3;border-radius:5px;outline:none;background:#fafafa;box-shadow:inset 0 1px 3px rgba(0,0,0,.08);font-family:"Galmuri11","Pretendard",sans-serif;font-size:10px;line-height:1.7;color:#444}
 .prompt-text::placeholder{color:#bbb}
-.prompt-copy{
- display:block;
- margin:7px 0 0 auto;
- padding:4px 14px;
- border:1px solid #aaa;
- border-radius:5px;
- background:linear-gradient(#fff,#d5d5d5);
- box-shadow:0 2px 0 #aaa;
- font-size:9px;
- letter-spacing:1px;
- color:#666;
-}
-.prompt-copy:active{
- transform:translateY(2px);
- box-shadow:none;
-}
-.prompt-copy:disabled{
- opacity:.4;
- cursor:default;
-}
-.prompt-footer{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
- margin-top:12px;
- padding-top:9px;
- border-top:1px dotted #bbb;
-}
-.prompt-hint{
- font-size:8px;
- color:#999;
-}
-.prompt-done{
- padding:5px 16px;
- border:1px solid #999;
- border-radius:5px;
- background:linear-gradient(#fff,#d4d4d4);
- box-shadow:0 2px 0 #aaa;
- font-size:9px;
- color:#555;
-}
-.prompt-done:active{
- transform:translateY(2px);
- box-shadow:none;
-}
+.prompt-copy{display:block;margin:7px 0 0 auto;padding:4px 14px;border:1px solid #aaa;border-radius:5px;background:linear-gradient(#fff,#d5d5d5);box-shadow:0 2px 0 #aaa;font-size:9px;letter-spacing:1px;color:#666}
+.prompt-copy:active{transform:translateY(2px);box-shadow:none}
+.prompt-copy:disabled{opacity:.4;cursor:default}
+.prompt-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:9px;border-top:1px dotted #bbb}
+.prompt-hint{font-size:8px;color:#999}
+.prompt-done{padding:5px 16px;border:1px solid #999;border-radius:5px;background:linear-gradient(#fff,#d4d4d4);box-shadow:0 2px 0 #aaa;font-size:9px;color:#555}
+.prompt-done:active{transform:translateY(2px);box-shadow:none}
+
 /* TOAST */
-#toast{
- position:fixed;
- left:50%;
- bottom:calc(env(safe-area-inset-bottom,0px) + 40px);
- transform:translate(-50%,16px);
- z-index:300;
- display:flex;
- align-items:center;
- gap:8px;
- padding:10px 18px;
- border:1.5px solid #888;
- border-radius:10px;
- background:linear-gradient(#fff,#dcdcdc);
- box-shadow:3px 3px 0 rgba(120,120,120,.45),0 8px 20px rgba(0,0,0,.25);
- font-size:11px;
- color:#444;
- white-space:nowrap;
- opacity:0;
- pointer-events:none;
- transition:opacity .2s,transform .2s;
-}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);transform:translate(-50%,16px);z-index:300;display:flex;align-items:center;gap:8px;padding:10px 18px;border:1.5px solid #888;border-radius:10px;background:linear-gradient(#fff,#dcdcdc);box-shadow:3px 3px 0 rgba(120,120,120,.45),0 8px 20px rgba(0,0,0,.25);font-size:11px;color:#444;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-#toast b{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- width:16px;
- height:16px;
- border-radius:50%;
- background:#7d7d7d;
- color:#fff;
- font-size:10px;
- font-weight:400;
-}
+#toast b{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#7d7d7d;color:#fff;font-size:10px;font-weight:400}
 #toast.err b{background:#b05a5a}
+
+/* GATE */
 #gate{position:relative;z-index:100;min-height:min(100svh,640px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:200px;padding:80px 20px 60px;background:radial-gradient(rgba(132,132,132,.3) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(#f7f7f7,#dadada);color:#333;overflow:hidden;user-select:none;-webkit-user-select:none;transition:opacity .7s ease,transform .7s ease,filter .7s ease}
 body.locked{padding:0}
 body.locked .card{display:none}
@@ -321,13 +141,9 @@ body.locked .card{display:none}
 @keyframes gblink{50%{opacity:.15}}
 .g-date{font-size:14px;color:#666;text-shadow:0 1px 0 #fff}
 .g-bot{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
-.g-form{display:flex;gap:8px;width:min(310px,82vw)}
-.g-form input{flex:1;min-width:0;height:44px;border-radius:10px;border:1.5px solid #909090;padding:0 14px;font:inherit;font-size:14px;text-align:center;color:#333;background:#fafafa;box-shadow:inset 0 2px 4px rgba(0,0,0,.2);outline:none}
-.g-form input::placeholder{color:#aaa}
-.g-form button{height:44px;padding:0 18px;background:linear-gradient(#fdfdfd,#d1d1d1);border:1.5px solid #9d9d9d;border-radius:10px;font-size:13px;font-weight:700;color:#4d4d4d;box-shadow:0 3px 0 #aaa,inset 0 1px 0 #fff}
+.g-form{display:flex;justify-content:center;width:min(310px,82vw)}
+.g-form button{height:44px;min-width:150px;padding:0 24px;background:linear-gradient(#fdfdfd,#d1d1d1);border:1.5px solid #9d9d9d;border-radius:10px;font-size:13px;font-weight:700;color:#4d4d4d;box-shadow:0 3px 0 #aaa,inset 0 1px 0 #fff}
 .g-form button:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.28)}
-.g-form.no{animation:gshake .4s}
-@keyframes gshake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .g-note{font-size:11px;color:#777;text-align:center;line-height:1.6;text-shadow:0 1px 0 #fff}
 @media(max-width:480px){
  body{padding:12px 8px}
@@ -340,6 +156,7 @@ body.locked .card{display:none}
 </style>
 </head>
 <body class="locked">
+
 <div id="gate" role="dialog" aria-label="입장">
  <div class="g-bar"><span>▶ Muffin.exe</span><span style="letter-spacing:2px">_ □ ×</span></div>
  <div class="g-mid">
@@ -348,12 +165,12 @@ body.locked .card{display:none}
  </div>
  <div class="g-bot">
   <div class="g-form" id="gForm">
-   <input id="gPw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="여기에 입력" aria-label="입력">
-   <button id="gGo" type="button">입장</button>
+   <button id="gGo" type="button">냐냐냥</button>
   </div>
-  <div class="g-note" id="gNote">핀이가 궁금하다면 냐냐냥!!!!을 입력하세요 :)<br>이 외의 답변은 거절로 인식됩니다.</div>
+  <div class="g-note">어서 오세요 :)</div>
  </div>
 </div>
+
 <div class="card">
  <div class="bar">
   <div class="dots"><i></i><i></i><i></i></div>
@@ -371,27 +188,34 @@ body.locked .card{display:none}
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="cols" id="cols"><div id="c1"></div><div id="c2"></div><div id="c3"></div></div>
-  <!-- BGM PLAYER (모든 탭에서 유지) -->
+
+  <!-- BGM PLAYER -->
   <div class="win" id="bgm">
    <div class="wt"><span>♪ BGM.exe</span><b>_ □ ×</b></div>
    <div class="wb">
     <div class="bgm-top">
      <div class="bgm-disc" id="bgmDisc">♪</div>
-     <div class="bgm-info"><div class="bgm-title" id="bgmTitle">NO TRACK</div><div class="bgm-artist" id="bgmArtist"></div></div>
+     <div class="bgm-info">
+      <div class="bgm-title" id="bgmTitle">NO TRACK</div>
+      <div class="bgm-artist" id="bgmArtist"></div>
+     </div>
      <div class="bgm-time" id="bgmTime">0:00 / 0:00</div>
     </div>
     <div class="bgm-bar" id="bgmBar"><i id="bgmFill"></i></div>
     <div class="bgm-ctl">
-     <button type="button" id="bgmPrev" aria-label="이전 곡">⏮</button>
-     <button type="button" id="bgmPlay" aria-label="재생/일시정지">▶</button>
-     <button type="button" id="bgmNext" aria-label="다음 곡">⏭</button>
+     <button type="button" id="bgmPrev" aria-label="이전 곡">&lt;|</button>
+     <button type="button" id="bgmPlay" aria-label="재생">&gt;</button>
+     <button type="button" id="bgmPause" aria-label="일시정지">||</button>
+     <button type="button" id="bgmNext" aria-label="다음 곡">|&gt;</button>
      <div class="bgm-vol"><span>VOL</span><input type="range" id="bgmVol" min="0" max="100" value="60" aria-label="볼륨"></div>
     </div>
    </div>
   </div>
  </div>
 </div>
+
 <div id="ytHolder"><div id="ytPlayer"></div></div>
+
 <!-- PROMPT MODAL -->
 <div id="promptModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="promptTitle">
  <div class="prompt-window">
@@ -403,8 +227,10 @@ body.locked .card{display:none}
   <div class="prompt-content" id="promptContent"></div>
  </div>
 </div>
+
 <!-- COPY TOAST -->
 <div id="toast" role="status" aria-live="polite"><b id="toastIcon">✓</b><span id="toastMsg"></span></div>
+
 <script>
 var PHOTOS={
  main:"https://i.imgur.com/2u2CnGl.png",
@@ -488,25 +314,21 @@ var LIST=[
  ["@힉힉","자이든 윈터스"],["@sugar","시라이시 미오"],["@kit","서미르, 임찬희"],
  ["@염굿","김경팔백세, 서해준"],["@kokori","제작자님 캐릭터 전부"]
 ];
-/* ★ BGM 곡 목록
-   id = 유튜브 영상 주소의 v= 뒤 11글자 (예: youtube.com/watch?v=abcDEF12345 → "abcDEF12345")
-   아래 형태로 계속 추가하면 돼. 곡이 비어 있으면 플레이어는 NO TRACK으로 보여.
-   예) {id:"abcDEF12345",title:"곡 제목",artist:"가수"},
-*/
+
+/* BGM 곡 목록 */
 var TRACKS=[
  {id:"69gIrijXC5I",title:"364",artist:"YENA"},
  {id:"BDuoe3S5iy8",title:"上海ハニー",artist:"ORANGE RANGE"},
  {id:"T_-0IR1e-w4",title:"jyagi",artist:"h3hyeon"},
  {id:"WIZ89mvPJkM",title:"FAKE IT",artist:"izna"}
 ];
-var AUTOPLAY=true; /* 입장 버튼 누르면 자동 재생 (false면 직접 ▶ 눌러야 함) */
-/* CHARACTER PROMPTS
-   각 캐릭터의 appearance / outfit에 프롬프트를 입력하면 돼.
-*/
+var AUTOPLAY=true;
+
+/* CHARACTER PROMPTS */
 var PROMPTS={
  kangri:{
   name:"LEE KANGRI",
-  appearance:"boy, aged up, black eyes, almond-shaped eyes, upterned eyes, warm tan skin, messy black hair, short hair, fluffy hair, slightly messy back hair, 0.7::Black hair tinged with green::, lean athletic build, broad shoulders",
+  appearance:"boy, aged up, black eyes, almond-shaped eyes, upturned eyes, warm tan skin, messy black hair, short hair, fluffy hair, slightly messy back hair, 0.7::Black hair tinged with green::, lean athletic build, broad shoulders",
   outfit:"oversized fit, black distressed graphic t-shirt, dark gray wide-leg cargo pants, black studded belt, black chunky platform sneakers"
  },
  aeun:{
@@ -535,6 +357,7 @@ var ASCII=[
  "　 /⌒ づ⊂⌒ヽ",
  ""
 ];
+
 function $(i){return document.getElementById(i)}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function dday(s){
@@ -549,6 +372,7 @@ function photo(src){return src?'<img src="'+esc(src)+'" alt="" onerror="this.rem
 function rows(a){return a.map(function(r){return '<div class="row"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'}).join("")}
 function lines(a){return a.map(function(t){return '<p>'+(t?esc(t):"&nbsp;")+'</p>'}).join("")}
 function about(k){return ABOUT.filter(function(a){return a[0]===k})[0][1]}
+
 /* PROFILE WINDOW + PROMPT BUTTON */
 function profWin(title,name,tag,src,r,promptId){
  var html=win(title,'<div class="prof"><div class="col"><div class="ph">'+photo(src)+'</div><div class="nm">'+esc(name)+'</div>'+(tag?'<div class="tag">'+esc(tag)+'</div>':"")+'</div><div class="dash"></div><div class="col" style="padding-top:6px">'+rows(r)+'</div></div>',"np");
@@ -570,6 +394,7 @@ var PAIRS={
  pair1:{d:PAIR,msg:MESSAGES,top:PHOTOS.pairTop,bottom:true,memo:true},
  pair2:{d:PAIR2,msg:MESSAGES2,top:PAIR2.image,bottom:false,memo:false}
 };
+
 /* PAIR PAGE */
 function pairPage(k){
  var o=PAIRS[k],pp=o.d.people;
@@ -589,6 +414,7 @@ function pairPage(k){
  var hero=o.top?win("▣ together.jpg",'<img class="hero" src="'+esc(o.top)+'" alt="" onerror="this.remove()">',"np"):"";
  return [left,hero+win("✉ Chat.log",chat,"sc"),side(o.bottom)+linksHTML()]
 }
+
 /* PROMPT MODAL */
 function promptSection(title,key,value,note){
  var id="prompt-"+key;
@@ -599,18 +425,8 @@ function promptSection(title,key,value,note){
     <span>${title}${note?`<em>${note}</em>`:""}</span>
     <small>${filled?"REGISTERED":"EMPTY"}</small>
    </div>
-   <textarea
-    class="prompt-text"
-    id="${id}"
-    readonly
-    placeholder="아직 등록된 프롬프트가 없습니다."
-   >${esc(value)}</textarea>
-   <button
-    type="button"
-    class="prompt-copy"
-    data-copy="${id}"
-    ${filled?"":"disabled"}
-   >COPY</button>
+   <textarea class="prompt-text" id="${id}" readonly placeholder="아직 등록된 프롬프트가 없습니다.">${esc(value)}</textarea>
+   <button type="button" class="prompt-copy" data-copy="${id}" ${filled?"":"disabled"}>COPY</button>
   </div>
  `;
 }
@@ -640,6 +456,7 @@ $("promptX").addEventListener("click",closePrompt);
 $("promptContent").addEventListener("click",function(e){
  if(e.target.id==="promptDone")closePrompt();
 });
+
 /* TOAST */
 var toastTimer;
 function showToast(msg,ok){
@@ -651,6 +468,7 @@ function showToast(msg,ok){
  clearTimeout(toastTimer);
  toastTimer=setTimeout(function(){t.classList.remove("show")},1800);
 }
+
 /* COPY BUTTON */
 function copyText(text){
  if(navigator.clipboard&&window.isSecureContext){
@@ -689,6 +507,7 @@ $("promptContent").addEventListener("click",function(e){
   setTimeout(function(){btn.textContent=original},1200);
  });
 });
+
 /* PROMPT OPEN BUTTON */
 document.addEventListener("click",function(e){
  var btn=e.target.closest("[data-prompt]");
@@ -700,14 +519,18 @@ document.addEventListener("keydown",function(e){
   closePrompt();
  }
 });
+
 /* BGM PLAYER (YouTube IFrame API) */
 var yt=null,ytReady=false,cur=0,isPlaying=false,wantPlay=false,errCount=0;
-function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+
+function fmt(s){
+ s=Math.max(0,Math.floor(s||0));
+ return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)
+}
 function bgmUI(){
  var t=TRACKS[cur];
  $("bgmTitle").textContent=t?t.title:"NO TRACK";
  $("bgmArtist").textContent=t?(t.artist||""):"TRACKS에 곡을 등록해 주세요";
- $("bgmPlay").textContent=isPlaying?"⏸":"▶";
  $("bgmDisc").classList.toggle("spin",isPlaying);
 }
 function bgmLoad(i,play){
@@ -716,27 +539,60 @@ function bgmLoad(i,play){
  $("bgmFill").style.width="0";
  $("bgmTime").textContent="0:00 / 0:00";
  bgmUI();
- if(!ytReady){wantPlay=!!play;return}
- if(play)yt.loadVideoById(TRACKS[cur].id);else yt.cueVideoById(TRACKS[cur].id);
-}
-function bgmToggle(){
- if(!TRACKS.length){showToast("등록된 곡이 없어요",false);return}
- if(!ytReady){wantPlay=!wantPlay;return}
- if(isPlaying)yt.pauseVideo();
- else if(yt.getPlayerState()===-1||yt.getPlayerState()===5)bgmLoad(cur,true);
- else yt.playVideo();
+ if(!ytReady){
+  wantPlay=!!play;
+  return;
+ }
+ if(play)yt.loadVideoById(TRACKS[cur].id);
+ else yt.cueVideoById(TRACKS[cur].id);
 }
 function bgmStart(){
  if(!AUTOPLAY||!TRACKS.length)return;
- if(ytReady)bgmLoad(cur,true);else wantPlay=true;
+ if(ytReady)bgmLoad(cur,true);
+ else wantPlay=true;
 }
-$("bgmPlay").addEventListener("click",bgmToggle);
-$("bgmNext").addEventListener("click",function(){bgmLoad(cur+1,true)});
-$("bgmPrev").addEventListener("click",function(){
- if(ytReady&&yt.getCurrentTime&&yt.getCurrentTime()>3)yt.seekTo(0,true);
- else bgmLoad(cur-1,true);
+
+/* 재생 버튼 */
+$("bgmPlay").addEventListener("click",function(){
+ if(!TRACKS.length){
+  showToast("등록된 곡이 없어요",false);
+  return;
+ }
+ if(!ytReady){
+  wantPlay=true;
+  return;
+ }
+ if(yt.getPlayerState()===-1||yt.getPlayerState()===5){
+  bgmLoad(cur,true);
+ }else{
+  yt.playVideo();
+ }
 });
-$("bgmVol").addEventListener("input",function(){if(ytReady)yt.setVolume(+this.value)});
+
+/* 일시정지 버튼 */
+$("bgmPause").addEventListener("click",function(){
+ if(ytReady&&isPlaying){
+  yt.pauseVideo();
+ }
+});
+
+/* 다음 곡 */
+$("bgmNext").addEventListener("click",function(){
+ bgmLoad(cur+1,true);
+});
+
+/* 이전 곡 */
+$("bgmPrev").addEventListener("click",function(){
+ if(ytReady&&yt.getCurrentTime&&yt.getCurrentTime()>3){
+  yt.seekTo(0,true);
+ }else{
+  bgmLoad(cur-1,true);
+ }
+});
+
+$("bgmVol").addEventListener("input",function(){
+ if(ytReady)yt.setVolume(+this.value);
+});
 $("bgmBar").addEventListener("click",function(e){
  if(!ytReady||!yt.getDuration)return;
  var r=this.getBoundingClientRect(),d=yt.getDuration();
@@ -749,6 +605,7 @@ setInterval(function(){
  $("bgmFill").style.width=(c/d*100)+"%";
  $("bgmTime").textContent=fmt(c)+" / "+fmt(d);
 },500);
+
 window.onYouTubeIframeAPIReady=function(){
  yt=new YT.Player("ytPlayer",{
   width:200,height:200,
@@ -761,29 +618,44 @@ window.onYouTubeIframeAPIReady=function(){
    },
    onStateChange:function(e){
     var s=e.data;
-    if(s===1){isPlaying=true;errCount=0}
-    else if(s===2||s===5||s===-1){isPlaying=false}
-    else if(s===0){isPlaying=false;bgmLoad(cur+1,true)}
+    if(s===1){
+     isPlaying=true;
+     errCount=0;
+    }else if(s===2||s===5||s===-1){
+     isPlaying=false;
+    }else if(s===0){
+     isPlaying=false;
+     bgmLoad(cur+1,true);
+    }
     bgmUI();
    },
    onError:function(){
     errCount++;
     showToast("재생할 수 없는 곡이에요",false);
-    if(errCount<TRACKS.length)setTimeout(function(){bgmLoad(cur+1,true)},800);
-    else{isPlaying=false;bgmUI()}
+    if(errCount<TRACKS.length){
+     setTimeout(function(){bgmLoad(cur+1,true)},800);
+    }else{
+     isPlaying=false;
+     bgmUI();
+    }
    }
   }
  });
 };
 bgmUI();
+
 if(TRACKS.length){
  var ytScript=document.createElement("script");
  ytScript.src="https://www.youtube.com/iframe_api";
  document.head.appendChild(ytScript);
 }
+
+/* PAGE CONTENT */
 var pages={
  about:function(){
-  var notes=["ME","INFO","MAIN","SUB"].map(function(k){return '<div class="lb">'+k+'</div>'+lines(about(k))}).join("");
+  var notes=["ME","INFO","MAIN","SUB"].map(function(k){
+   return '<div class="lb">'+k+'</div>'+lines(about(k))
+  }).join("");
   return [
    profWin("♡ profile.exe",ME_ROWS[0][1],"",HOME.image,ME_ROWS),
    win("▤ Notes.txt - Notepad",notes,"",1)+win("⚠ NG.txt - Notepad",lines(about("NG")),"",1),
@@ -800,15 +672,22 @@ var pages={
   ]
  }
 };
+
 var TAB_NAMES={about:"about",pair1:"강아",pair2:"냥쏨",list:"list"};
+
 function show(id){
- [].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.id===id)});
+ [].forEach.call($("tabs").children,function(b){
+  b.classList.toggle("on",b.dataset.id===id);
+ });
  var p=pages[id]();
- $("c1").innerHTML=p[0];$("c1").className=p[0]?"":"hidden";
+ $("c1").innerHTML=p[0];
+ $("c1").className=p[0]?"":"hidden";
  $("c2").innerHTML=p[1];
  $("c3").innerHTML=p[2];
+
  var pr=PAIRS[id];
  $("dev").classList.toggle("hidden",!pr);
+
  if(pr){
   var q=pr.d.people;
   $("lcdL").textContent=q[0].name+" × "+q[1].name;
@@ -816,77 +695,64 @@ function show(id){
   $("lcdR").textContent=dday(pr.d.since);
   $("lcdS").textContent="since "+pr.d.since.replace(/-/g,". ");
  }
+
  $("cols").className="cols"+(p[0]?"":" two");
  $("url").textContent="https://muffin.home · "+TAB_NAMES[id];
 }
+
 $("topL").textContent="⌂ "+HOME.title;
 (function(){
  var d=new Date();
- $("topR").textContent=d.getFullYear()+". "+(d.getMonth()+1)+". "+d.getDate()
+ $("topR").textContent=d.getFullYear()+". "+(d.getMonth()+1)+". "+d.getDate();
 })();
+
 ["about","pair1","pair2","list"].forEach(function(id){
  var b=document.createElement("button");
  b.type="button";
  b.textContent=TAB_NAMES[id];
  b.dataset.id=id;
  b.onclick=function(){show(id)};
- $("tabs").appendChild(b)
+ $("tabs").appendChild(b);
 });
 show("about");
+
+/* GATE */
 (function(){
- var REMEMBER=false;
- var PASS=["냐냐냥","냐냐냥!","냐냐냥!!","냐냐냥!!!","냐냐냥!!!!","핀이사랑해","사랑해"];
- var gate=$("gate"),inp=$("gPw"),go=$("gGo"),form=$("gForm"),note=$("gNote"),noteHTML=note.innerHTML;
- try{
-  if(REMEMBER&&sessionStorage.getItem("gate")==="1"){
-   gate.remove();
-   document.body.classList.remove("locked");
-   return
-  }
- }catch(e){}
+ var gate=$("gate");
+ var go=$("gGo");
+
  var DAYS=["일","월","화","수","목","금","토"];
- function pad(n){return n<10?"0"+n:""+n}
+
+ function pad(n){
+  return n<10?"0"+n:""+n;
+ }
+
  function tick(){
   var d=new Date();
   $("gTime").innerHTML=pad(d.getHours())+"<b>:</b>"+pad(d.getMinutes());
-  $("gDate").textContent=d.getFullYear()+". "+pad(d.getMonth()+1)+". "+pad(d.getDate())+" ("+DAYS[d.getDay()]+")"
+  $("gDate").textContent=d.getFullYear()+". "+pad(d.getMonth()+1)+". "+pad(d.getDate())+" ("+DAYS[d.getDay()]+")";
  }
+
  tick();
  var timer=setInterval(tick,1000);
  var done=false;
+
  function openGate(){
   if(done)return;
   done=true;
   clearInterval(timer);
-  try{sessionStorage.setItem("gate","1")}catch(e){}
+
   bgmStart();
+
   gate.classList.add("out");
   document.body.classList.remove("locked");
-  setTimeout(function(){gate.remove()},750)
+
+  setTimeout(function(){
+   gate.remove();
+  },750);
  }
- function norm(t){return t.replace(/！/g,"!").replace(/\s+/g,"")}
- var tm;
- function check(){
-  var v=norm(inp.value);
-  if(PASS.some(function(p){return norm(p)===v})){
-   openGate();
-   return
-  }
-  form.classList.remove("no");
-  void form.offsetWidth;
-  form.classList.add("no");
-  note.textContent="거절되었습니다... (  т◽т)";
-  inp.value="";
-  clearTimeout(tm);
-  tm=setTimeout(function(){note.innerHTML=noteHTML},2000)
- }
- go.addEventListener("click",check);
- inp.addEventListener("keydown",function(e){
-  if(e.key==="Enter"){
-   e.preventDefault();
-   check()
-  }
- })
+
+ go.addEventListener("click",openGate);
 })();
 </script>
 </body>
