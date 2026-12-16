@@ -141,10 +141,31 @@ body.locked .card{display:none}
 @keyframes gblink{50%{opacity:.15}}
 .g-date{font-size:14px;color:#666;text-shadow:0 1px 0 #fff}
 .g-bot{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
-.g-form{display:flex;justify-content:center;width:min(310px,82vw)}
-.g-form button{height:44px;min-width:150px;padding:0 24px;background:linear-gradient(#fdfdfd,#d1d1d1);border:1.5px solid #9d9d9d;border-radius:10px;font-size:13px;font-weight:700;color:#4d4d4d;box-shadow:0 3px 0 #aaa,inset 0 1px 0 #fff}
+.g-form{display:flex;gap:8px;width:min(310px,82vw)}
+.g-form input{flex:1;min-width:0;height:44px;border-radius:10px;border:1.5px solid #909090;padding:0 14px;font:inherit;font-size:14px;text-align:center;color:#333;background:#fafafa;box-shadow:inset 0 2px 4px rgba(0,0,0,.2);outline:none}
+.g-form input::placeholder{color:#aaa}
+.g-form button{height:44px;padding:0 18px;background:linear-gradient(#fdfdfd,#d1d1d1);border:1.5px solid #9d9d9d;border-radius:10px;font-size:13px;font-weight:700;color:#4d4d4d;box-shadow:0 3px 0 #aaa,inset 0 1px 0 #fff}
 .g-form button:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.28)}
+.g-form.no{animation:gshake .4s}
+@keyframes gshake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .g-note{font-size:11px;color:#777;text-align:center;line-height:1.6;text-shadow:0 1px 0 #fff}
+
+/* GATE: 토라짐 반응 (미연시 대사창) */
+#gAngry{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 calc(env(safe-area-inset-bottom,0px) + 22px);background:repeating-conic-gradient(from 0deg at 50% 38%,rgba(90,90,90,.16) 0 3deg,transparent 3deg 9deg),rgba(238,238,238,.9);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s;cursor:pointer}
+#gAngry.show{opacity:1;pointer-events:auto}
+.ga-stage{flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;pointer-events:none}
+#gAngry img{max-width:min(88vw,420px);max-height:58svh;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3));transform:translateY(40px);opacity:0}
+#gAngry.show img{animation:gslide .35s ease-out forwards,gtremble .09s .4s 6 alternate}
+.ga-box{position:relative;width:min(92%,520px);margin-top:-34px;min-height:96px;padding:20px 18px 16px;border:1.5px solid #888;border-radius:12px;background:linear-gradient(#fff,#e6e6e6);box-shadow:3px 3px 0 rgba(120,120,120,.45),0 10px 24px rgba(0,0,0,.22);transform:translateY(30px);opacity:0;text-align:left}
+#gAngry.show .ga-box{animation:gslide .3s .1s ease-out forwards}
+.ga-name{position:absolute;left:16px;top:-13px;padding:2px 14px;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(#a9a9a9,#7f7f7f);border:1.5px solid #fff;border-radius:999px;box-shadow:0 0 0 1px #8a8a8a}
+.ga-text{font-size:14px;line-height:1.8;color:#3d3d3d;white-space:pre-line;min-height:50px;word-break:keep-all}
+.ga-next{position:absolute;right:14px;bottom:8px;font-style:normal;font-size:11px;color:#777;opacity:0}
+#gAngry.done .ga-next{animation:gblink2 .8s steps(1) infinite}
+@keyframes gslide{to{transform:translateY(0);opacity:1}}
+@keyframes gtremble{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+@keyframes gblink2{0%{opacity:1}50%{opacity:.15}}
+
 @media(max-width:480px){
  body{padding:12px 8px}
  .pad{padding:11px 10px 13px}
@@ -164,11 +185,13 @@ body.locked .card{display:none}
   <div class="g-date" id="gDate"></div>
  </div>
  <div class="g-bot">
-  <div class="g-note">핀이가 궁금하다면 냐냐냥!!!!을 입력하세요 :)</div>
   <div class="g-form" id="gForm">
-   <button id="gGo" type="button">냐냐냥</button>
+   <input id="gPw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="여기에 입력" aria-label="입력">
+   <button id="gGo" type="button">입장</button>
   </div>
+  <div class="g-note" id="gNote">핀이가 궁금하다면 냐냐냥!!!!을 입력하세요 :)<br>이 외의 답변은 거절로 인식됩니다.</div>
  </div>
+ <div id="gAngry"><div class="ga-stage"><img id="gAngryImg" alt=""></div><div class="ga-box"><span class="ga-name" id="gaName"></span><p class="ga-text" id="gaText"></p><i class="ga-next" id="gaNext">▼</i></div></div>
 </div>
 
 <div class="card">
@@ -237,6 +260,11 @@ var PHOTOS={
  pairTop:"https://i.imgur.com/dHeEsmE.png",
  bottom:"https://i.imgur.com/Yh829Gm.png"
 };
+/* ★ 토라진 사진 (배경 투명 PNG 주소를 넣어줘. 비워두면 글자만 떠) */
+var ANGRY_IMG="https://i.imgur.com/e1VuCPP.png";
+/* ★ 토라진 대사창 (\n 넣은 곳에서 줄바꿈돼) */
+var ANGRY_NAME="핀이";
+var ANGRY_TEXT="우 씨... （ 」｀д´)」!\n다시!!";
 var HOME={title:"Muffin... ( ✌︎ •⌄•)",image:PHOTOS.main};
 var ME_ROWS=[["name","핀이"],["id","@muffiniiiii"],["age","성인"]];
 var ABOUT=[
@@ -552,7 +580,6 @@ function bgmStart(){
  else wantPlay=true;
 }
 
-/* 재생 버튼 */
 $("bgmPlay").addEventListener("click",function(){
  if(!TRACKS.length){
   showToast("등록된 곡이 없어요",false);
@@ -568,20 +595,14 @@ $("bgmPlay").addEventListener("click",function(){
   yt.playVideo();
  }
 });
-
-/* 일시정지 버튼 */
 $("bgmPause").addEventListener("click",function(){
  if(ytReady&&isPlaying){
   yt.pauseVideo();
  }
 });
-
-/* 다음 곡 */
 $("bgmNext").addEventListener("click",function(){
  bgmLoad(cur+1,true);
 });
-
-/* 이전 곡 */
 $("bgmPrev").addEventListener("click",function(){
  if(ytReady&&yt.getCurrentTime&&yt.getCurrentTime()>3){
   yt.seekTo(0,true);
@@ -589,7 +610,6 @@ $("bgmPrev").addEventListener("click",function(){
   bgmLoad(cur-1,true);
  }
 });
-
 $("bgmVol").addEventListener("input",function(){
  if(ytReady)yt.setVolume(+this.value);
 });
@@ -718,21 +738,37 @@ show("about");
 
 /* GATE */
 (function(){
- var gate=$("gate");
- var go=$("gGo");
+ var REMEMBER=false;
+ /* 입장 가능한 비번 */
+ var PASS=["냐냐냥","냐냐냥!","냐냐냥!!","냐냐냥!!!","냐냐냥!!!!","핀이사랑해","사랑해"];
+ /* 토라지는 비번 (띄어쓰기 무시) */
+ var ANGRY=["핀이바보","바보"];
 
- var DAYS=["일","월","화","수","목","금","토"];
+ var gate=$("gate"),inp=$("gPw"),go=$("gGo"),form=$("gForm"),note=$("gNote"),noteHTML=note.innerHTML;
+ var angryBox=$("gAngry"),angryImg=$("gAngryImg");
 
- function pad(n){
-  return n<10?"0"+n:""+n;
+ try{
+  if(REMEMBER&&sessionStorage.getItem("gate")==="1"){
+   gate.remove();
+   document.body.classList.remove("locked");
+   return;
+  }
+ }catch(e){}
+
+ if(ANGRY_IMG){
+  angryImg.src=ANGRY_IMG;
+  angryImg.onerror=function(){angryImg.style.display="none"};
+ }else{
+  angryImg.style.display="none";
  }
 
+ var DAYS=["일","월","화","수","목","금","토"];
+ function pad(n){return n<10?"0"+n:""+n}
  function tick(){
   var d=new Date();
   $("gTime").innerHTML=pad(d.getHours())+"<b>:</b>"+pad(d.getMinutes());
   $("gDate").textContent=d.getFullYear()+". "+pad(d.getMonth()+1)+". "+pad(d.getDate())+" ("+DAYS[d.getDay()]+")";
  }
-
  tick();
  var timer=setInterval(tick,1000);
  var done=false;
@@ -741,18 +777,78 @@ show("about");
   if(done)return;
   done=true;
   clearInterval(timer);
-
+  try{sessionStorage.setItem("gate","1")}catch(e){}
   bgmStart();
-
   gate.classList.add("out");
   document.body.classList.remove("locked");
-
-  setTimeout(function(){
-   gate.remove();
-  },750);
+  setTimeout(function(){gate.remove()},750);
  }
 
- go.addEventListener("click",openGate);
+ function norm(t){return t.replace(/！/g,"!").replace(/\s+/g,"")}
+
+ var gaName=$("gaName"),gaText=$("gaText");
+ gaName.textContent=ANGRY_NAME;
+ var startTimer,typeTimer,closeTimer,typing=false,chars=[];
+ function hideAngry(){
+  clearTimeout(startTimer);clearInterval(typeTimer);clearTimeout(closeTimer);
+  typing=false;
+  angryBox.classList.remove("show","done");
+ }
+ function finishType(){
+  clearInterval(typeTimer);
+  typing=false;
+  gaText.textContent=chars.join("");
+  angryBox.classList.add("done");
+  closeTimer=setTimeout(hideAngry,4000);
+ }
+ function showAngry(){
+  hideAngry();
+  chars=Array.from(ANGRY_TEXT);
+  gaText.textContent="";
+  void angryBox.offsetWidth;
+  angryBox.classList.add("show");
+  startTimer=setTimeout(function(){
+   var i=0;
+   typing=true;
+   typeTimer=setInterval(function(){
+    i++;
+    gaText.textContent=chars.slice(0,i).join("");
+    if(i>=chars.length)finishType();
+   },60);
+  },400);
+ }
+ angryBox.addEventListener("click",function(){
+  if(typing)finishType();
+  else hideAngry();
+ });
+
+ var tm;
+ function check(){
+  var v=norm(inp.value);
+  if(PASS.some(function(p){return norm(p)===v})){
+   openGate();
+   return;
+  }
+  inp.value="";
+  if(ANGRY.some(function(p){return norm(p)===v})){
+   showAngry();
+   return;
+  }
+  form.classList.remove("no");
+  void form.offsetWidth;
+  form.classList.add("no");
+  note.textContent="거절되었습니다... (  т◽т)";
+  clearTimeout(tm);
+  tm=setTimeout(function(){note.innerHTML=noteHTML},2000);
+ }
+
+ go.addEventListener("click",check);
+ inp.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){
+   e.preventDefault();
+   check();
+  }
+ });
 })();
 </script>
 </body>
