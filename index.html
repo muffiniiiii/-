@@ -335,10 +335,12 @@ function gbDelete(m){
  }
  return gbReq({action:"delete",id:m.id,time:m.time,pw:adminPw});
 }
-function gbDate(t){var d=new Date(+t);return d.getFullYear()+". "+pad(d.getMonth()+1)+". "+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes())}
+/* 방명록 글/답글 옆 날짜 표시는 제거됨 (time 값은 정렬·답글·삭제용으로만 내부에서 사용) */
 function gbEntry(m,i){
- var h='<div class="gbe"><b>'+esc(m.name||"익명")+'</b><small>'+gbDate(m.time)+'</small><p>'+esc(m.text||"")+'</p>';
- if(m.reply)h+='<div class="gbr"><b>↳ '+esc(ANGRY_NAME)+'</b>'+(m.replyTime?'<small>'+gbDate(m.replyTime)+'</small>':'')+'<p>'+esc(m.reply)+'</p></div>';
+ var nm=m.name||"",tx=m.text||"";
+ if(!tx&&nm){tx=nm;nm="익명"}
+ var h='<div class="gbe"><b>'+esc(nm||"익명")+'</b><p>'+esc(tx)+'</p>';
+ if(m.reply)h+='<div class="gbr"><b>↳ '+esc(ANGRY_NAME)+'</b><p>'+esc(m.reply)+'</p></div>';
  if(isAdmin){
   h+='<div class="bb gba"><button class="cp" type="button" data-ro="'+i+'">'+(m.reply?"답글 수정":"답글 작성")+'</button><button class="cp" type="button" data-del="'+i+'">삭제</button></div>'
    +'<div class="gbre hidden" id="gre'+i+'"><textarea class="gi" id="grt'+i+'" rows="3" maxlength="300" placeholder="답글을 입력하세요 (비우고 저장하면 삭제)">'+esc(m.reply||"")+'</textarea><div class="bb"><button class="cp" type="button" data-rc="'+i+'">취소</button><button class="cp" type="button" data-rs="'+i+'">저장</button></div></div>';
@@ -447,8 +449,8 @@ $("ab").addEventListener("click",function(e){
   dl.disabled=true;
   gbDelete(dm).then(function(){toast("삭제했어요");gbRender()},function(err){toast("삭제 실패: "+((err&&err.why)||(err&&err.message)||"알 수 없음"))}).then(function(){dl.disabled=false});
   return;
- } 
-var rc=e.target.closest("[data-rc]");
+ }
+ var rc=e.target.closest("[data-rc]");
  if(rc){var bx3=$("gre"+rc.dataset.rc);if(bx3)bx3.classList.add("hidden");return}
  var rs=e.target.closest("[data-rs]");
  if(rs){
@@ -527,7 +529,7 @@ var ys=document.createElement("script");ys.src="https://www.youtube.com/iframe_a
 musicBind();
 /* ---------- LOCK ---------- */
 (function(){
- var PASS=["냐냐냥","냐냐냥!","냐냐냥!!","냐냐냥!!!","냐냐냥!!!!","핀이사랑해","사랑해"],ANGRY=["핀이바보","바보"];
+ var PASS=["뀨","냐냐냥","냐냐냥!","냐냐냥!!","냐냐냥!!!","냐냐냥!!!!","핀이사랑해","사랑해"],ANGRY=["핀이바보","바보"];
  var inp=$("pw"),note=$("gn"),nh=note.innerHTML,ang=$("angry"),tm,at,done=false;
  function norm(t){return t.replace(/！/g,"!").replace(/\s+/g,"")}
  if(ANGRY_IMG){$("aImg").src=ANGRY_IMG;$("aImg").onerror=function(){this.style.display="none"}}else $("aImg").style.display="none";
